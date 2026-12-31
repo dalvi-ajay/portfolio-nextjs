@@ -7,6 +7,7 @@ import {
   type EducationItem,
   type ExperienceItem,
 } from "@/data/portfolio";
+import InspectFrame from "./InspectFrame";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
@@ -70,7 +71,12 @@ export default function Experience() {
   }, []);
 
   return (
-    <section id="experience" className="relative py-28 sm:py-32">
+    <section id="experience" className="inspect-frame relative py-28 sm:py-32">
+      <InspectFrame
+        name="Experience"
+        spec="timeline · 0.8fr / 1.2fr"
+        dev={`<section id="experience" className="grid lg:grid-cols-[0.8fr_1.2fr]">`}
+      />
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">

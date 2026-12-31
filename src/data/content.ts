@@ -16,6 +16,22 @@ export type ContentSection = {
   blocks: ContentBlock[];
 };
 
+/** A numbered callout placed on a case-study screenshot, in % of width/height. */
+export type CaseStudyPin = {
+  x: number;
+  y: number;
+  /** Short chip label, also used as the callout heading. */
+  label: string;
+  /** One or two sentences explaining what the pin points at. */
+  note: string;
+};
+
+export type CaseStudyMedia = {
+  image: string;
+  alt: string;
+  pins: CaseStudyPin[];
+};
+
 export type CaseStudy = {
   slug: string;
   /** Matches a `Project.title` in src/data/portfolio.ts. */
@@ -26,6 +42,8 @@ export type CaseStudy = {
   role: string;
   /** Honest status note shown next to the project links. */
   status?: string;
+  /** Optional annotated hero screenshot. */
+  media?: CaseStudyMedia;
   sections: ContentSection[];
 };
 
@@ -33,6 +51,8 @@ export type Article = {
   slug: string;
   title: string;
   description: string;
+  /** Word (or phrase) in the title set in the italic serif accent. */
+  accent?: string;
   /** ISO date (YYYY-MM-DD). */
   date: string;
   tags: string[];

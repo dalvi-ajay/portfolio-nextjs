@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { profile } from "@/data/portfolio";
+import FooterWordmark from "./FooterWordmark";
 import TerminalTrigger from "./TerminalTrigger";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line-soft">
+    <footer className="relative overflow-hidden border-t border-line-soft">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-subtle sm:flex-row">
         <p>© {profile.name}. All rights reserved.</p>
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           <Link
             href="/writing"
+            transitionTypes={["nav-forward"]}
             className="font-mono text-xs text-muted transition-colors hover:text-accent"
           >
             Writing
@@ -30,6 +32,9 @@ export default function Footer() {
           </a>
         </div>
       </div>
+
+      {/* Decorative oversized wordmark, cropped like a printed masthead */}
+      <FooterWordmark />
     </footer>
   );
 }

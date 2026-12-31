@@ -1,4 +1,5 @@
 import { marqueeSkills, profile } from "@/data/portfolio";
+import InspectFrame from "./InspectFrame";
 import LocalTime from "./LocalTime";
 import MagneticLink from "./MagneticLink";
 import ParticleField from "./ParticleField";
@@ -18,8 +19,15 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative isolate overflow-hidden pt-32 sm:pt-40"
+      className="inspect-frame relative isolate overflow-hidden pt-32 sm:pt-40"
     >
+      <InspectFrame
+        name="Home"
+        spec="hero · max-w-6xl"
+        dev={`<section id="home" className="relative isolate">`}
+        className="left-4 top-24 sm:left-6"
+      />
+
       {/* Interactive constellation layer */}
       <div
         aria-hidden="true"
@@ -33,11 +41,25 @@ export default function Hero() {
           {/* Left column */}
           <div className="min-w-0">
             <p
-              className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-xs font-medium text-muted"
+              className="animate-fade-up relative inline-flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-xs font-medium text-muted"
               style={{ animationDelay: "0ms" }}
             >
               <span className="animate-pulse-dot h-2 w-2 rounded-full bg-accent" />
               {profile.availability}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 340 56"
+                preserveAspectRatio="none"
+                fill="none"
+                className="hero-circle pointer-events-none absolute -inset-x-3.5 -inset-y-2.5 h-[calc(100%+20px)] w-[calc(100%+28px)] text-accent/55"
+              >
+                <path
+                  d="M20 9 C 95 -1, 250 1, 320 11 C 345 20, 330 44, 252 48 C 170 52, 56 50, 16 41 C -8 31, 0 15, 42 7"
+                  pathLength={1}
+                  strokeWidth="2.2"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
             </p>
 
             <p
@@ -58,7 +80,29 @@ export default function Hero() {
               style={{ animationDelay: "160ms" }}
             >
               {words.join(" ")}{" "}
-              <span className="text-gradient-accent">{lastWord}</span>
+              <span className="relative inline-block">
+                <em className="accent-serif text-accent">{lastWord}</em>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 300 20"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  className="hero-scribble text-accent"
+                >
+                  <path
+                    d="M5 13 C 52 4, 96 16, 146 9 S 236 4, 295 11"
+                    pathLength={1}
+                    strokeWidth="3.4"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                  <path
+                    d="M22 17 C 82 12, 142 18, 214 13 S 268 12, 286 15"
+                    pathLength={1}
+                    strokeWidth="1.6"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+              </span>
             </h1>
 
             <p
@@ -132,6 +176,28 @@ export default function Hero() {
             <div className="absolute -inset-8 -z-10 rounded-full bg-accent/10 blur-3xl" />
 
             <div className="animate-float relative">
+              {/* Hand-marked note pointing at the code card */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-11 right-1 hidden select-none items-center gap-2 sm:flex"
+              >
+                <span className="-rotate-3 font-serif text-[21px] italic leading-none text-accent/90">
+                  clean code, real craft
+                </span>
+                <svg
+                  viewBox="0 0 40 34"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-8 w-9 -translate-y-2.5 text-accent/75"
+                >
+                  <path d="M4 4 C 12 14, 18 22, 31 25" />
+                  <path d="M24 17 L 32 25 L 22 28" />
+                </svg>
+              </div>
+
               <div className="glow-ring min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-[#0c0e12]/90 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] backdrop-blur">
                 {/* Window bar */}
                 <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3">

@@ -7,6 +7,7 @@ export const articles: Article[] = [
   {
     slug: "building-this-portfolio",
     title: "How I built this portfolio with Next.js 16",
+    accent: "portfolio",
     description:
       "A tour of the design system, component architecture and small details that make this site fast, accessible and easy to update.",
     date: "2026-12-30",
@@ -47,8 +48,8 @@ export const articles: Article[] = [
 }
 
 html.light {
-  --background: #f6f6f0;
-  --accent: #4d7c0f;
+  --background: #f2ecdf;
+  --accent: #4f6414;
 }`,
           },
         ],
@@ -142,6 +143,7 @@ html.light {
   {
     slug: "figma-to-nextjs-checklist",
     title: "Figma to Next.js: the handoff checklist I use",
+    accent: "handoff",
     description:
       "The small checks that stop a design from drifting during implementation — from spacing tokens to focus states and real-world QA.",
     date: "2026-12-30",
@@ -262,6 +264,7 @@ document.documentElement.scrollWidth - window.innerWidth`,
   {
     slug: "react-state-checklist",
     title: "Five questions I ask before adding state to a React app",
+    accent: "state",
     description:
       "Local state, URL state, server state or a store — a quick checklist for picking the simplest tool that works.",
     date: "2026-12-30",

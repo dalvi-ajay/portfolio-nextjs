@@ -8,6 +8,7 @@ import {
   type SVGProps,
 } from "react";
 import { profile, testimonials, whatsappUrl } from "@/data/portfolio";
+import { setInspectMode } from "@/lib/inspect";
 import { toggleTheme } from "@/lib/theme";
 import {
   ActivityIcon,
@@ -355,6 +356,46 @@ export default function CommandPalette() {
       run: () => {
         setOpen(false);
         toggleTheme();
+      },
+    },
+    {
+      id: "design-mode",
+      label: "Design mode",
+      hint: "Frames, layout grid & handoff labels",
+      group: "Actions",
+      keywords:
+        "design mode figma inspect frames grid labels handoff shift+d",
+      icon: LayersIcon,
+      run: () => {
+        setOpen(false);
+        setInspectMode("design");
+        setToast("Design mode on — Shift+D cycles modes");
+      },
+    },
+    {
+      id: "dev-mode",
+      label: "Dev mode",
+      hint: "Read the page like the DOM",
+      group: "Actions",
+      keywords: "dev mode inspect markup code dom labels shift+d",
+      icon: CodeIcon,
+      run: () => {
+        setOpen(false);
+        setInspectMode("dev");
+        setToast("Dev mode on — Shift+D cycles modes");
+      },
+    },
+    {
+      id: "exit-inspect",
+      label: "Exit inspect mode",
+      hint: "Back to the normal site",
+      group: "Actions",
+      keywords: "exit inspect mode site normal design dev off",
+      icon: HomeIcon,
+      run: () => {
+        setOpen(false);
+        setInspectMode("site");
+        setToast("Inspect mode off");
       },
     },
     {

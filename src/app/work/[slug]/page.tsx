@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import AccentText from "@/components/AccentText";
+import AnnotatedShot from "@/components/AnnotatedShot";
 import ContentBlocks from "@/components/ContentBlocks";
+import InspectFrame from "@/components/InspectFrame";
+import PageTransition from "@/components/PageTransition";
 import { SubpageFooter, SubpageHeader } from "@/components/SubpageChrome";
 import {
   ArrowRightIcon,
@@ -89,8 +93,15 @@ export default async function WorkPage({ params }: WorkPageProps) {
       />
       <SubpageHeader active="work" />
 
-      <main className="relative flex-1">
-        <div
+      <PageTransition>
+        <main className="inspect-frame relative flex-1">
+          <InspectFrame
+            name={`Case study · ${study.projectTitle}`}
+            spec="long-form · max-w-6xl"
+            dev={`<main class="case-study" data-slug="${study.slug}">`}
+            className="left-4 top-20 sm:left-6"
+          />
+          <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] overflow-hidden"
         >
@@ -102,6 +113,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
           {/* Breadcrumb */}
           <Link
             href="/#work"
+            transitionTypes={["nav-back"]}
             className="group inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-accent"
           >
             <ArrowRightIcon className="h-3.5 w-3.5 rotate-180 transition-transform group-hover:-translate-x-0.5" />
@@ -115,7 +127,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
               {study.eyebrow}
             </p>
             <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-[3.6rem]">
-              {study.headline}
+              <AccentText text={study.headline} />
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
               {study.summary}
@@ -124,6 +136,10 @@ export default async function WorkPage({ params }: WorkPageProps) {
               {study.role} · {minutes} min read
             </p>
           </header>
+
+          {study.media ? (
+            <AnnotatedShot slug={study.slug} media={study.media} />
+          ) : null}
 
           {/* At a glance */}
           <section
@@ -261,7 +277,9 @@ export default async function WorkPage({ params }: WorkPageProps) {
           <div className="mt-20 grid gap-5 lg:grid-cols-2">
             <Link
               href={`/work/${next.slug}`}
-              className="group flex flex-col justify-between gap-8 rounded-3xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/35 hover:bg-card-hover sm:p-7"
+              transitionTypes={["nav-forward"]}
+              data-cursor={`Next: ${next.projectTitle}`}
+              className="inspect-outline group flex flex-col justify-between gap-8 rounded-3xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/35 hover:bg-card-hover sm:p-7"
             >
               <div className="flex items-center justify-between gap-4">
                 <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-subtle">
@@ -299,6 +317,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/#contact"
+                  transitionTypes={["nav-back"]}
                   className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-contrast transition-transform hover:scale-[1.02] active:scale-[0.98]"
                 >
                   Start a conversation
@@ -319,7 +338,8 @@ export default async function WorkPage({ params }: WorkPageProps) {
             </div>
           </div>
         </article>
-      </main>
+        </main>
+      </PageTransition>
 
       <SubpageFooter />
     </>

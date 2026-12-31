@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { profile } from "@/data/portfolio";
 import { ArrowRightIcon, DownloadIcon, PenIcon } from "./icons";
+import Monogram from "./Monogram";
 
 const NAV = [
   { href: "/#work", label: "Work", key: "work" },
@@ -10,6 +11,10 @@ const NAV = [
 
 type ActiveKey = (typeof NAV)[number]["key"] | null;
 
+/** Links that return to the home page slide back; lateral moves fade. */
+const backIfHome = (href: string) =>
+  href === "/" || href.startsWith("/#") ? ["nav-back"] : undefined;
+
 /** Slim sticky header shared by case studies, writing index and articles. */
 export function SubpageHeader({ active = null }: { active?: ActiveKey }) {
   return (
@@ -17,11 +22,10 @@ export function SubpageHeader({ active = null }: { active?: ActiveKey }) {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
         <Link
           href="/"
+          transitionTypes={["nav-back"]}
           className="flex shrink-0 items-center gap-2 font-mono text-sm font-semibold tracking-tight text-foreground"
         >
-          <span className="grid h-7 w-7 place-items-center rounded-lg bg-accent text-[11px] font-bold text-accent-contrast">
-            {profile.initials}
-          </span>
+          <Monogram className="h-7 w-7" />
           <span>{profile.name}</span>
         </Link>
 
@@ -36,6 +40,7 @@ export function SubpageHeader({ active = null }: { active?: ActiveKey }) {
                 <Link
                   key={item.href}
                   href={item.href}
+                  transitionTypes={backIfHome(item.href)}
                   aria-current={isActive ? "page" : undefined}
                   className={`rounded-full px-3 py-1.5 transition-colors ${
                     isActive
@@ -50,6 +55,7 @@ export function SubpageHeader({ active = null }: { active?: ActiveKey }) {
           </div>
           <Link
             href="/#contact"
+            transitionTypes={["nav-back"]}
             className="ml-1 inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-transform hover:scale-[1.03] active:scale-[0.98]"
           >
             Let&apos;s talk
@@ -67,7 +73,11 @@ export function SubpageFooter() {
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-subtle sm:flex-row">
         <p>© {profile.name}. All rights reserved.</p>
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs">
-          <Link href="/" className="text-muted transition-colors hover:text-accent">
+          <Link
+            href="/"
+            transitionTypes={["nav-back"]}
+            className="text-muted transition-colors hover:text-accent"
+          >
             Home
           </Link>
           <Link
@@ -89,6 +99,7 @@ export function SubpageFooter() {
           ) : null}
           <Link
             href="/#contact"
+            transitionTypes={["nav-back"]}
             className="inline-flex items-center gap-1 text-muted transition-colors hover:text-accent"
           >
             Get in touch

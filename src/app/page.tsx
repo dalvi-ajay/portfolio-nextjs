@@ -3,7 +3,6 @@ import About from "@/components/About";
 import Certifications from "@/components/Certifications";
 import CommandPalette from "@/components/CommandPalette";
 import Contact from "@/components/Contact";
-import CursorGlow from "@/components/CursorGlow";
 import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 import GitHubActivity from "@/components/GitHubActivity";
@@ -11,6 +10,7 @@ import Hero from "@/components/Hero";
 import HowItWorks from "@/components/HowItWorks";
 import Nav from "@/components/Nav";
 import Packages from "@/components/Packages";
+import PageTransition from "@/components/PageTransition";
 import Projects from "@/components/Projects";
 import ScrollProgress from "@/components/ScrollProgress";
 import Services from "@/components/Services";
@@ -118,10 +118,10 @@ export default function Home() {
       <ScrollProgress />
       <CommandPalette />
       <Terminal />
-      <CursorGlow />
       <Nav />
-      <main className="relative flex-1">
-        {/* Ambient background */}
+      <PageTransition>
+        <main className="relative flex-1">
+          {/* Ambient background */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[900px] overflow-hidden"
@@ -142,9 +142,10 @@ export default function Home() {
         <Certifications />
         <GitHubActivity />
         {testimonials.length > 0 ? <Testimonials /> : null}
-        <Writing />
-        <Contact />
-      </main>
+          <Writing />
+          <Contact />
+        </main>
+      </PageTransition>
       <Footer />
     </>
   );

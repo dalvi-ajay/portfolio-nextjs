@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AccentText from "@/components/AccentText";
+import InspectFrame from "@/components/InspectFrame";
+import PageTransition from "@/components/PageTransition";
 import { SubpageFooter, SubpageHeader } from "@/components/SubpageChrome";
 import {
   ArrowRightIcon,
@@ -95,8 +98,15 @@ export default function WritingIndexPage() {
       />
       <SubpageHeader active="writing" />
 
-      <main className="relative flex-1">
-        <div
+      <PageTransition>
+        <main className="inspect-frame relative flex-1">
+          <InspectFrame
+            name="Writing index"
+            spec="list + sidebar · 300px"
+            dev={`<main class="writing-index">`}
+            className="left-4 top-20 sm:left-6"
+          />
+          <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] overflow-hidden"
         >
@@ -112,9 +122,7 @@ export default function WritingIndexPage() {
             </p>
             <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]">
               Notes on{" "}
-              <span className="text-gradient-accent">
-                building for the web.
-              </span>
+              <AccentText text="building for the web." />
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
               Short, practical pieces on front-end craft, design handoff and
@@ -133,6 +141,8 @@ export default function WritingIndexPage() {
                 <article key={article.slug} className="group relative">
                   <Link
                     href={`/writing/${article.slug}`}
+                    transitionTypes={["nav-forward"]}
+                    data-cursor="Read article"
                     className="block py-8 transition-colors sm:py-10"
                   >
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
@@ -226,6 +236,8 @@ export default function WritingIndexPage() {
                     <li key={study.slug}>
                       <Link
                         href={`/work/${study.slug}`}
+                        transitionTypes={["nav-forward"]}
+                        data-cursor="View case study"
                         className="group flex items-center justify-between gap-3 text-sm font-medium text-foreground transition-colors hover:text-accent"
                       >
                         <span>
@@ -243,7 +255,8 @@ export default function WritingIndexPage() {
             </aside>
           </div>
         </div>
-      </main>
+        </main>
+      </PageTransition>
 
       <SubpageFooter />
     </>

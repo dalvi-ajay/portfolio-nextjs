@@ -1,13 +1,19 @@
 import Image from "next/image";
 import { about, profile, skillGroups, stats } from "@/data/portfolio";
 import CountUp from "./CountUp";
+import InspectFrame from "./InspectFrame";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { SparkleIcon } from "./icons";
 
 export default function About() {
   return (
-    <section id="about" className="relative py-28 sm:py-32">
+    <section id="about" className="inspect-frame relative py-28 sm:py-32">
+      <InspectFrame
+        name="About"
+        spec="grid · 1.05fr / 0.95fr"
+        dev={`<section id="about" className="grid lg:grid-cols-[1.05fr_0.95fr]">`}
+      />
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
@@ -54,14 +60,23 @@ export default function About() {
             />
 
             <figure className="glow-ring glow-ring-subtle group relative overflow-hidden rounded-[2rem] border border-line bg-surface shadow-[0_30px_80px_-36px_rgba(0,0,0,0.65)]">
-              <div className="relative aspect-[4/5] w-full overflow-hidden">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0c0f0a]">
                 <Image
                   src="/images/portrait.jpg"
                   alt={`Portrait of ${profile.name}`}
                   fill
                   quality={85}
                   sizes="(max-width: 1024px) 90vw, 44vw"
-                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  className="object-cover object-top saturate-[0.86] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+                {/* Risograph treatment: duotone tint + halftone dot screen */}
+                <div
+                  aria-hidden="true"
+                  className="portrait-tint pointer-events-none absolute inset-0"
+                />
+                <div
+                  aria-hidden="true"
+                  className="portrait-dots pointer-events-none absolute inset-0"
                 />
                 <div
                   aria-hidden="true"
@@ -84,18 +99,22 @@ export default function About() {
               </figcaption>
             </figure>
 
-            <div className="absolute -right-2 -top-4 hidden rotate-3 items-center gap-2 rounded-2xl border border-line bg-[var(--nav-bg)] px-3.5 py-2.5 shadow-xl backdrop-blur sm:flex">
-              <span className="animate-pulse-dot h-2 w-2 rounded-full bg-accent" />
-              <span className="font-mono text-[11px] font-medium text-foreground">
-                Open to work
-              </span>
+            {/* Rotated sticker badge, like a print proof */}
+            <div className="absolute -right-2 -top-5 hidden -rotate-[7deg] transition-transform duration-300 hover:-rotate-[3deg] sm:block">
+              <div className="flex items-center gap-2 rounded-2xl border-2 border-[#0a0a0a] bg-accent px-4 py-2.5 text-accent-contrast shadow-[4px_4px_0_0_rgba(0,0,0,0.35)] light:shadow-[4px_4px_0_0_rgba(28,26,20,0.28)]">
+                <span className="animate-pulse-dot h-2 w-2 rounded-full bg-accent-contrast" />
+                <span className="font-serif text-[19px] italic leading-none">
+                  Open for work
+                </span>
+                <SparkleIcon className="h-3.5 w-3.5" />
+              </div>
             </div>
           </Reveal>
         </div>
 
         {/* Toolkit */}
         <Reveal delay={80} className="mt-16">
-          <div className="relative rounded-3xl border border-line bg-gradient-to-b from-card-hover to-card p-7 sm:p-9">
+          <div className="inspect-outline relative rounded-3xl border border-line bg-gradient-to-b from-card-hover to-card p-7 sm:p-9">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="text-lg font-semibold tracking-tight text-foreground">
                 My toolkit

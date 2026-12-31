@@ -1,9 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import {
+  useState,
+  ViewTransition,
+  type CSSProperties,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/data/portfolio";
+import InspectFrame from "./InspectFrame";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import TiltCard from "./TiltCard";
@@ -11,9 +16,55 @@ import { ArrowRightIcon, ArrowUpRightIcon } from "./icons";
 
 const FILTERS = ["All", "Web App", "Template", "E-commerce", "Game"];
 
+// One wash per project so the work grid has rhythm while lime stays the global accent.
+const PROJECT_TONES: Record<string, { from: string; to: string }> = {
+  "This Portfolio": {
+    from: "rgba(200, 245, 106, 0.62)",
+    to: "rgba(110, 231, 183, 0.4)",
+  },
+  Lyrikss: {
+    from: "rgba(167, 139, 250, 0.68)",
+    to: "rgba(244, 114, 182, 0.42)",
+  },
+  "Photography Site": {
+    from: "rgba(251, 191, 36, 0.6)",
+    to: "rgba(251, 113, 133, 0.36)",
+  },
+  "University Site": {
+    from: "rgba(56, 189, 248, 0.6)",
+    to: "rgba(99, 102, 241, 0.4)",
+  },
+  Metaversus: {
+    from: "rgba(232, 121, 249, 0.6)",
+    to: "rgba(34, 211, 238, 0.4)",
+  },
+  "Boat Headphones": {
+    from: "rgba(251, 113, 133, 0.58)",
+    to: "rgba(45, 212, 191, 0.42)",
+  },
+  "Snake Game": {
+    from: "rgba(52, 211, 153, 0.6)",
+    to: "rgba(200, 245, 106, 0.42)",
+  },
+};
+
+const FALLBACK_TONE = {
+  from: "rgba(200, 245, 106, 0.55)",
+  to: "rgba(110, 231, 183, 0.35)",
+};
+
 function ProjectPreview({ project }: { project: (typeof projects)[number] }) {
+  const tone = PROJECT_TONES[project.title] ?? FALLBACK_TONE;
+  const toneStyle = {
+    "--tone-from": tone.from,
+    "--tone-to": tone.to,
+  } as CSSProperties;
+
   return (
-    <div className="relative aspect-[16/10] overflow-hidden border-b border-line-soft bg-surface">
+    <div
+      className="project-tone relative aspect-[16/10] overflow-hidden border-b border-line-soft bg-surface"
+      style={toneStyle}
+    >
       <Image
         src={project.image}
         alt={`${project.title} — ${project.category} screenshot`}
@@ -24,7 +75,7 @@ function ProjectPreview({ project }: { project: (typeof projects)[number] }) {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
       />
     </div>
   );
@@ -39,7 +90,12 @@ export default function Projects() {
       : projects.filter((project) => project.filters.includes(filter));
 
   return (
-    <section id="work" className="relative py-28 sm:py-32">
+    <section id="work" className="inspect-frame relative py-28 sm:py-32">
+      <InspectFrame
+        name="Work"
+        spec="grid · 2 cols · gap 24"
+        dev={`<section id="work" className="grid gap-6 md:grid-cols-2">`}
+      />
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <SectionHeading
@@ -108,8 +164,18 @@ export default function Projects() {
                 className="animate-filter-in h-full"
                 style={{ animationDelay: `${index * 70}ms` }}
               >
-                <TiltCard className="glow-ring-hover group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card hover:border-line-strong hover:bg-card-hover hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)]">
-                  <ProjectPreview project={project} />
+                <TiltCard className="glow-ring-hover inspect-outline group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card hover:border-line-strong hover:bg-card-hover hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)]">
+                  {project.caseStudy ? (
+                    <ViewTransition
+                      name={`case-shot-${project.caseStudy}`}
+                      share="morph"
+                      default="none"
+                    >
+                      <ProjectPreview project={project} />
+                    </ViewTransition>
+                  ) : (
+                    <ProjectPreview project={project} />
+                  )}
 
                   <div className="flex flex-1 flex-col p-6 sm:p-7">
                     <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
@@ -142,6 +208,8 @@ export default function Projects() {
                         {project.caseStudy ? (
                           <Link
                             href={`/work/${project.caseStudy}`}
+                            transitionTypes={["nav-forward"]}
+                            data-cursor="View case study"
                             className="group inline-flex items-center gap-1.5 text-accent transition-colors hover:text-foreground"
                           >
                             Read case study

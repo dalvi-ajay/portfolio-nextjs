@@ -1,5 +1,6 @@
 import { profile, whatsappUrl } from "@/data/portfolio";
 import ContactForm from "./ContactForm";
+import InspectFrame from "./InspectFrame";
 import MagneticLink from "./MagneticLink";
 import Reveal from "./Reveal";
 import {
@@ -14,9 +15,14 @@ import {
 
 export default function Contact() {
   return (
-    <section id="contact" className="relative py-28 sm:py-32">
+    <section id="contact" className="inspect-frame relative py-28 sm:py-32">
+      <InspectFrame
+        name="Contact"
+        spec="card · split 0.95fr / 1.05fr"
+        dev={`<section id="contact" className="grid lg:grid-cols-[0.95fr_1.05fr]">`}
+      />
       <div className="mx-auto max-w-6xl px-6">
-        <div className="relative overflow-hidden rounded-[2rem] border border-line bg-gradient-to-b from-card-hover to-card px-6 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+        <div className="inspect-outline relative overflow-hidden rounded-[2rem] border border-line bg-gradient-to-b from-card-hover to-card px-6 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
           <div className="grid-bg pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" />
           <div className="pointer-events-none absolute -top-28 right-0 h-64 w-[36rem] rounded-full bg-accent/[0.12] blur-3xl" />
 
@@ -29,7 +35,7 @@ export default function Contact() {
 
               <h2 className="mt-5 max-w-xl text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem]">
                 Hiring, or have a project in mind?{" "}
-                <span className="text-gradient-accent">Let&apos;s talk.</span>
+                <em className="accent-serif text-accent">Let&apos;s talk.</em>
               </h2>
 
               <p className="mt-5 max-w-lg leading-relaxed text-muted">

@@ -4,8 +4,15 @@ A modern, responsive personal portfolio for **Ajay Dalvi** (Ajay Uttam Dalvi), F
 
 ## Features
 
-- **Dark / light theme toggle** with saved preference, no flash on load, and a palette command (`Toggle light / dark theme`)
-- **Your portrait** featured in the About section with a glow frame and floating "Open to work" badge
+- **Dark studio / paper light themes** — the dark theme is near-black editorial with a lime accent; the light theme is a separate "paper edition" (warm cream stock, ink text, olive accent, heavier grain). Saved preference, no flash on load, and a palette command (`Toggle light / dark theme`)
+- **Design → Code layer** — a small **Site / Design / Dev** switch on every page. Design mode overlays Figma-style frame labels, outlines and a 12-column layout grid; Dev mode swaps them for markup labels. Also via `Shift+D` or the palette. The active mode persists in `localStorage` (`inspect-mode`)
+- **Editorial typography** — Geist + Geist Mono throughout, with one accent word per heading set in Instrument Serif italic (`AccentText`), plus hand-drawn annotations in the hero (underlined “effortless”, circled availability pill, a sketched arrow and note by the code card)
+- **Annotated case-study screens** — hero screenshots on `/work/[slug]` carry numbered pins; selecting one opens a callout note and the arrow keys step through them (`AnnotatedShot`)
+- **Bespoke cursor** — an accent dot and ring that track the pointer with no lag and grow over interactive elements; only elements with an explicit `data-cursor` attribute (such as project and article cards: `View case study`, `Read article`, `Next note`) expand into a labelled pill, so ordinary buttons and links never show a popup. Fine pointers only, disabled for reduced motion; text fields keep the native caret
+- **Page transitions** — React `<ViewTransition>` wrappers animate route changes, and project screenshots morph from the work grid into the case-study hero
+- **Oversized footer wordmark** — a cropped, outlined “AJAY DALVI” that leans against the scroll direction on the home page only
+- **Monogram** — a folded-corner AD mark used in the nav, subpage headers, article byline and favicon (`src/app/icon.svg`)
+- **Your portrait** featured in the About section with a glow frame, halftone/duotone treatment, a rotated lime "Open for work" sticker and a film-grain overlay across the page
 - **Scroll-reveal animations** — sections and cards fade and slide in as they enter the viewport
 - **Magnetic buttons** — primary CTAs lean toward the cursor (disabled for touch and reduced-motion users)
 - **Services** section — Web App Design, Responsive Website Design, Template Integration, Figma Design
@@ -17,7 +24,7 @@ A modern, responsive personal portfolio for **Ajay Dalvi** (Ajay Uttam Dalvi), F
 - **Testimonials carousel** — auto-playing, with dots, arrows, pause on hover/focus, and reduced-motion support. It is hidden automatically while `testimonials` is empty (the nav, command palette, terminal, and 404 page omit it too)
 - **Working contact form** — client-side validation, optional JSON endpoint, or `mailto:` fallback
 - **Animated gradient borders** — a slowly rotating accent ring around the hero code card, portrait, contact form, and GitHub card, plus a hover ring on every project card
-- **Custom cursor glow** — a soft spotlight that follows the pointer and swells over interactive elements (fine pointers only)
+- **Custom cursor glow** — a soft spotlight that follows the pointer and swells over interactive elements (fine pointers only), alongside the bespoke dot-and-ring cursor above
 - **Typewriter roles & live India clock** — the hero cycles through `profile.roles`, and the bottom row shows the current time in India with an "Available" indicator
 - **Scrollspy navigation** — the active nav pill slides to whichever section you're reading, with `aria-current="location"`
 - **Scroll-linked experience & education timeline** — work history plus MCA, BCA, HSC, and SSC entries; the accent line draws itself down the rail and lights each dot as you scroll
@@ -31,7 +38,7 @@ A modern, responsive personal portfolio for **Ajay Dalvi** (Ajay Uttam Dalvi), F
 - **Terminal easter egg** — press `` ` `` (or use the footer / command palette) to open a working mini terminal with `help`, `whoami`, `projects`, `packages`, `process` / `faq`, `writing`, `skills`, `theme`, `open <section>`, `sudo hire-me`, and more
 - **Project filter tabs** — filter work by All / Web App / Template / E-commerce / Game, with animated card transitions and live counts
 - Hero with an interactive particle constellation, animated code card, and scrolling skills marquee
-- Featured projects grid with real project screenshots, 3D tilt, and a cursor-following spotlight
+- Featured projects grid with real project screenshots, 3D tilt, per-project colour washes, and a cursor-following spotlight
 - Animated stat counters that count up when scrolled into view
 - **Command palette** (`Ctrl+K` / `⌘K`) for quick navigation (including Packages, Process & FAQ, Writing), social links (built from `profile.socials`), WhatsApp, call/booking, résumé download, theme switching, "open terminal", and "copy email"
 - Scroll progress bar with glowing accent gradient
@@ -51,6 +58,8 @@ A modern, responsive personal portfolio for **Ajay Dalvi** (Ajay Uttam Dalvi), F
 | `Esc` | Close the terminal |
 | `↑` / `↓` | Browse terminal command history |
 | `Tab` | Complete a terminal command name |
+| `Shift+D` | Cycle inspect mode: Site → Design → Dev (ignored while typing) |
+| `←` / `→` | Step through pins on an annotated case-study screen |
 
 ## Getting started
 
@@ -106,7 +115,9 @@ Edit it to update:
 Longer-form content lives in separate typed data files:
 
 - **`src/data/case-studies.ts`** — case studies rendered at `/work/[slug]`. Each entry has `slug`, `projectTitle` (matching a `projects[].title` so the stack chips and live/source links stay in sync), `eyebrow`, `headline`, `summary`, `role`, optional `status`, and ordered `sections`. Sections use shared content blocks (`paragraph`, `list`, optional `ordered`, `callout`, `quote`, `code`) defined in `src/data/content.ts`; wrap any token in backticks (`` `src/data/portfolio.ts` ``) inside prose, list items or callouts to render it as inline code. Every fact should stay grounded in what was actually built — no invented metrics or outcomes. Current slugs: `portfolio`, `lyrikss`, `boat-headphones`
-- **`src/data/writing.ts`** — articles rendered at `/writing` and `/writing/[slug]`. Each entry has `slug`, `title`, `description`, `date` (ISO `YYYY-MM-DD`), `tags`, and `sections`. Reading time is calculated automatically (~200 words per minute)
+- **`src/data/writing.ts`** — articles rendered at `/writing` and `/writing/[slug]`. Each entry has `slug`, `title`, optional `accent` (a substring of the title to set in serif italic), `description`, `date` (ISO `YYYY-MM-DD`), `tags`, and `sections`. Reading time is calculated automatically (~200 words per minute)
+
+Case studies can also include an optional `media` object (`{ image, alt, pins }`) to turn the hero screen into an annotated screenshot: each pin has `x` / `y` percentages and a `label` + `note`. Coordinates are relative to the 16:10 screenshot, so re-check them if you replace the image (e.g. `public/projects/portfolio.jpg` after a homepage redesign). The `Image` is rendered with `next/image` inside the browser-chrome frame.
 
 Both routes are statically generated with `generateStaticParams`. Because Next.js Cache Components streams pages with a 200 status before `notFound()` runs, `src/proxy.ts` checks the slug against those same data files first and rewrites unknown `/work/<slug>` and `/writing/<slug>` URLs to the not-found route, so they return a real 404. Add a case study by adding a new object there (and optionally setting `caseStudy` on the matching project), add an article by adding an object to `articles`; the proxy, sitemap, writing index, terminal output, and OG images update automatically.
 
@@ -186,9 +197,9 @@ To receive submissions through a form backend instead:
 
 ### Theme
 
-Colors live in `src/app/globals.css` as CSS variables. `:root` holds the dark palette and `html.light` holds the light palette — including the accent (`--accent`), surfaces, borders, and gradients. Change `--accent` in both blocks to re-brand the site.
+Colors live in `src/app/globals.css` as CSS variables. `:root` holds the dark studio palette and `html.light` holds the paper edition — cream surfaces, ink text, an olive accent (`--accent`), plus its own grain and washes. Change `--accent` in both blocks to re-brand the site.
 
-The saved theme is applied by a tiny inline script in `src/app/layout.tsx` before first paint, and toggled by `src/components/ThemeToggle.tsx` (or the command palette) through `src/lib/theme.ts`.
+The saved theme is applied by a tiny inline script in `src/app/layout.tsx` before first paint, and toggled by `src/components/ThemeToggle.tsx` (or the command palette) through `src/lib/theme.ts`. The same script restores the saved inspect mode onto `<html data-inspect>`; inspect-mode state and helpers live in `src/lib/inspect.ts` and `src/components/BuildMode.tsx`, and frame labels come from `InspectFrame.tsx`.
 
 ### Photo & project screenshots
 
@@ -198,7 +209,7 @@ Project cover images live in `public/projects/` as 1280×800 (16:10) JPEGs and a
 
 ### Accent icon
 
-The lime accent also lives in the SVG text color in `src/app/icon.svg` (the favicon).
+The favicon is `src/app/icon.svg` — the folded-corner AD monogram (the same mark is drawn by `src/components/Monogram.tsx` in the nav and subpage headers). It uses the lime accent on a near-black tile.
 
 ## Project structure
 
@@ -238,7 +249,14 @@ src/
     Hero.tsx             # Hero + code card + typewriter + live clock + skills marquee
     Typewriter.tsx       # Cycles through profile.roles in the hero
     LocalTime.tsx        # Live India clock (Asia/Kolkata) with availability dot
-    CursorGlow.tsx       # Pointer-following spotlight (fine pointers only)
+    CursorGlow.tsx       # Pointer spotlight + dot/ring cursor with labelled pills (fine pointers only)
+    AccentText.tsx       # Sets one word of a heading in Instrument Serif italic
+    Monogram.tsx         # Folded-corner AD mark (nav, subpage headers, byline)
+    BuildMode.tsx        # Site / Design / Dev switch, 12-column grid and Shift+D shortcut
+    InspectFrame.tsx     # Frame label + spec / markup caption for inspect modes
+    PageTransition.tsx   # React <ViewTransition> wrapper for route changes
+    FooterWordmark.tsx   # Oversized outlined footer wordmark with scroll drift
+    AnnotatedShot.tsx    # Case-study screenshot with numbered pins and callout panel
     ParticleField.tsx    # Interactive constellation canvas (hero background)
     MagneticLink.tsx     # Cursor-attracted link
     Reveal.tsx           # Scroll-reveal wrapper (IntersectionObserver)
@@ -275,6 +293,7 @@ src/
     content.ts           # Shared content-block types, reading time and date helpers
   lib/
     theme.ts             # Theme get/set/toggle helpers + localStorage persistence
+    inspect.ts           # Inspect-mode store (site / design / dev) + localStorage persistence
     site.ts              # Public site URL (NEXT_PUBLIC_SITE_URL)
     github.ts            # Cached server-side GitHub fetch (getGitHubData)
     github-shared.ts     # GitHub types + pure helpers safe for the browser bundle

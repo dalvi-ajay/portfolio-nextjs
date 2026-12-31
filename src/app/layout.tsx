@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import BuildMode from "@/components/BuildMode";
+import CursorGlow from "@/components/CursorGlow";
 import { profile } from "@/data/portfolio";
 import { siteUrl } from "@/lib/site";
 
@@ -12,6 +14,15 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+// Used only for the italic accent word in headings and hand-marked notes.
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  display: "swap",
 });
 
 const title = `${profile.name} — ${profile.role}`;
@@ -74,14 +85,14 @@ export const viewport: Viewport = {
   themeColor: "#07080a",
 };
 
-const themeScript = `(function(){try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.add('light');}}catch(e){}})();`;
+const themeScript = `(function(){try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.add('light');}var m=localStorage.getItem('inspect-mode');if(m==='design'||m==='dev'){document.documentElement.dataset.inspect=m;}}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
@@ -89,7 +100,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {/* Film grain / paper tooth over everything below modals and the cursor */}
+        <div aria-hidden="true" className="grain-layer print:hidden" />
+        {children}
+        <BuildMode />
+        <CursorGlow />
+      </body>
     </html>
   );
 }

@@ -1,6 +1,7 @@
 import { profile } from "@/data/portfolio";
 import { getGitHubData } from "@/lib/github";
 import GitHubStats from "./GitHubStats";
+import InspectFrame from "./InspectFrame";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
@@ -10,7 +11,12 @@ export default async function GitHubActivity() {
   const data = await getGitHubData(profile.githubUsername);
 
   return (
-    <section id="github" className="relative py-28 sm:py-32">
+    <section id="github" className="inspect-frame relative py-28 sm:py-32">
+      <InspectFrame
+        name="GitHub"
+        spec="live data · cached 1h"
+        dev={`<section id="github" data-source="GitHub API">`}
+      />
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">

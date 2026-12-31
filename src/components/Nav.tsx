@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { profile } from "@/data/portfolio";
 import CommandTrigger from "./CommandTrigger";
+import Monogram from "./Monogram";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
@@ -114,9 +115,7 @@ export default function Nav() {
             href="#home"
             className="flex shrink-0 items-center gap-2 font-mono text-sm font-semibold tracking-tight text-foreground"
           >
-            <span className="grid h-7 w-7 place-items-center rounded-lg bg-accent text-[11px] font-bold text-accent-contrast">
-              {profile.initials}
-            </span>
+            <Monogram className="h-7 w-7" />
             <span className="hidden lg:inline">{profile.name}</span>
           </a>
 

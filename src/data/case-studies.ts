@@ -16,6 +16,42 @@ export const caseStudies: CaseStudy[] = [
     role: "Design & front-end development",
     status:
       "Source code is public on GitHub. Live deployment and a custom domain are the next step.",
+    media: {
+      image: "/projects/portfolio.jpg",
+      alt: "Homepage hero — “I build fast, responsive websites that feel effortless.” with the italic serif accent and hand-drawn underline, a developer.js code card, a hand-written note and the Site / Design / Dev switch",
+      pins: [
+        {
+          x: 9.6,
+          y: 11.6,
+          label: "Monogram",
+          note: "A custom folded-corner AD mark replaces a generic initials badge. The same shape is the favicon and the logo on subpage headers.",
+        },
+        {
+          x: 39.6,
+          y: 64,
+          label: "Serif accent",
+          note: "One word in each heading switches to Instrument Serif italic, and in the hero “effortless” also gets a hand-drawn lime underline.",
+        },
+        {
+          x: 74.1,
+          y: 39.7,
+          label: "Hand-marked note",
+          note: "A sketchy arrow and a short serif note draw the eye to the code card without adding another button to the hero.",
+        },
+        {
+          x: 58.5,
+          y: 80,
+          label: "Code card",
+          note: "The hero introduces me as a readable developer object — name, role, location, stack, focus and openToWork — instead of a list of buzzwords.",
+        },
+        {
+          x: 81.2,
+          y: 94.8,
+          label: "Inspect switch",
+          note: "Site / Design / Dev is a real toggle on every page. Design mode draws a 12-column grid, frame labels and outlines; Dev mode swaps them for markup. Shift+D cycles it.",
+        },
+      ],
+    },
     sections: [
       {
         id: "brief",
@@ -46,7 +82,11 @@ export const caseStudies: CaseStudy[] = [
         blocks: [
           {
             type: "paragraph",
-            text: "The visual language is dark and editorial: near-black backgrounds, warm off-white type, a single lime accent and monospace labels. Geist and Geist Mono give it a developer-tool feel without looking like a clone of a terminal theme. A light theme is available for people who prefer it, driven by the same CSS variables so each section only has to be styled once.",
+            text: "The visual language is dark and editorial: near-black backgrounds, warm off-white type, a single lime accent and monospace labels. Geist and Geist Mono give it a developer-tool feel without looking like a clone of a terminal theme, while one word in each heading — like “effortless” in the hero — switches to Instrument Serif italic for contrast. A film-grain layer adds a little print texture over the whole page.",
+          },
+          {
+            type: "paragraph",
+            text: "The light theme is treated as a separate artefact rather than an inversion: warm cream paper, ink-coloured text, an olive accent and a heavier paper grain, all driven by the same CSS variables so each section only has to be styled once. The About portrait gets a duotone tint with a halftone dot screen, and each project screenshot carries its own soft colour wash.",
           },
           {
             type: "paragraph",
@@ -55,7 +95,7 @@ export const caseStudies: CaseStudy[] = [
           {
             type: "callout",
             title: "Motion with an off switch",
-            text: "Reveal transitions, magnetic buttons, a cursor spotlight, scroll-linked timelines and an animated hero are all disabled or simplified when the visitor prefers `prefers-reduced-motion`, and pointer-only effects are skipped on touch devices.",
+            text: "Reveal transitions, magnetic buttons, scroll-linked timelines, an animated hero and a bespoke dot-and-ring cursor are all disabled or simplified when the visitor prefers `prefers-reduced-motion`, and pointer-only effects — including the cursor's card labels like “View case study” — are skipped on touch devices. Page navigation uses React's `<ViewTransition>`: project screenshots morph from the work grid into the case-study hero, and links tagged forward or back slide in the matching direction.",
           },
         ],
       },
@@ -103,10 +143,13 @@ export async function getGitHubData(username: string) {
           {
             type: "list",
             items: [
-              "A command palette (Ctrl / ⌘ + K) that jumps to sections, opens profiles, copies the email address and switches the theme.",
+              "A command palette (Ctrl / ⌘ + K) that jumps to sections, opens profiles, copies the email address, switches the theme and turns on Design or Dev mode.",
               "An interactive terminal (press the backtick key or use the footer link) with commands for projects, services, certifications, packages, writing, résumé and even sudo hire-me.",
+              "A Design / Dev inspect mode — via the Site / Design / Dev switch, `Shift+D` or the palette — that overlays Figma-style frame labels, outlines and a 12-column grid in Design mode, then swaps them for markup labels in Dev mode.",
+              "Annotated case-study screenshots: numbered pins on each hero screen open a callout explaining that part of the interface, steppable with the arrow keys.",
               "A scrollspy navigation pill that follows the section you're reading, with the accent line on the experience timeline drawing itself as you scroll.",
-              "Filterable project cards with real screenshots, subtle tilt and a spotlight that follows the cursor.",
+              "Filterable project cards with real screenshots, subtle tilt, per-project colour washes and a spotlight that follows the cursor.",
+              "A bespoke cursor (an accent dot and ring that tracks the pointer, grows over controls and turns into a labelled pill on cards marked with `data-cursor`) and an oversized outlined footer wordmark that leans against the scroll direction.",
               "Generated 1200×630 social cards for the home page, résumé, case studies and articles — all rendered from the same content as the site.",
             ],
           },
@@ -181,6 +224,30 @@ export async function getGitHubData(username: string) {
     role: "Front-end development",
     status:
       "The Netlify deployment loads, but the third-party lyrics API it relies on is currently unavailable, so live searches may fail.",
+    media: {
+      image: "/projects/lyrikss.jpg",
+      alt: "Lyrikss landing screen — a white logo card on a deep blue-violet background with search prompts in the corners",
+      pins: [
+        {
+          x: 31,
+          y: 36,
+          label: "Brand card",
+          note: "A single white card anchors the first screen: the Lyrikss wordmark with “Lyrics Web App” set in spaced uppercase beneath it.",
+        },
+        {
+          x: 4.5,
+          y: 12.5,
+          label: "Search prompt",
+          note: "“Search any song” names the one task the app exists for, before the visitor has typed anything.",
+        },
+        {
+          x: 70.5,
+          y: 87,
+          label: "Read the lyrics",
+          note: "“Read the lyrics” points to the second half of the flow — a calm, uncluttered view for the selected track.",
+        },
+      ],
+    },
     sections: [
       {
         id: "idea",
@@ -258,6 +325,36 @@ export async function getGitHubData(username: string) {
     role: "Front-end development",
     status:
       "The original demo deployment currently returns a server error, so its live link is hidden until it's redeployed.",
+    media: {
+      image: "/projects/boat-headphones.jpg",
+      alt: "boAt Headphones Store landing screen — the boAt logo on a black card over a dark background with teal and rose glows",
+      pins: [
+        {
+          x: 29.5,
+          y: 32.5,
+          label: "Brand mark",
+          note: "The boAt wordmark sits alone on a dark card, giving the storefront a clear, confident starting point.",
+        },
+        {
+          x: 16,
+          y: 80,
+          label: "Teal ambience",
+          note: "A soft teal wash in the lower-left corner adds depth without competing with the mark.",
+        },
+        {
+          x: 80.5,
+          y: 17,
+          label: "Rose accent",
+          note: "A muted rose glow in the opposite corner balances the cool teal and keeps the background from feeling flat.",
+        },
+        {
+          x: 36,
+          y: 90.5,
+          label: "Store label",
+          note: "“boAt Headphones Store” sets the category right under the mark, so a first-time visitor knows what is being sold.",
+        },
+      ],
+    },
     sections: [
       {
         id: "brief",

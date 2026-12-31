@@ -4,13 +4,19 @@ import {
   readingMinutes,
 } from "@/data/content";
 import { articles } from "@/data/writing";
+import InspectFrame from "./InspectFrame";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { ArrowRightIcon, ArrowUpRightIcon, PenIcon } from "./icons";
 
 export default function Writing() {
   return (
-    <section id="writing" className="relative py-28 sm:py-32">
+    <section id="writing" className="inspect-frame relative py-28 sm:py-32">
+      <InspectFrame
+        name="Writing"
+        spec="grid · 3 cols · article cards"
+        dev={`<section id="writing" className="grid gap-5 lg:grid-cols-3">`}
+      />
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
@@ -21,6 +27,7 @@ export default function Writing() {
             />
             <Link
               href="/writing"
+              transitionTypes={["nav-forward"]}
               className="group hidden shrink-0 items-center gap-2 rounded-full border border-line bg-card px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-accent/40 hover:bg-card-hover md:inline-flex"
             >
               All notes
@@ -38,7 +45,9 @@ export default function Writing() {
             >
               <Link
                 href={`/writing/${article.slug}`}
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/35 hover:bg-card-hover hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)] sm:p-7"
+                transitionTypes={["nav-forward"]}
+                data-cursor="Read note"
+                className="inspect-outline group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/35 hover:bg-card-hover hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)] sm:p-7"
               >
                 <div
                   aria-hidden="true"
@@ -94,6 +103,7 @@ export default function Writing() {
         <Reveal delay={120} className="mt-8 md:hidden">
           <Link
             href="/writing"
+            transitionTypes={["nav-forward"]}
             className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-accent/40 hover:bg-card-hover"
           >
             All notes

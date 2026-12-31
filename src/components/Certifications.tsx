@@ -1,4 +1,5 @@
 import { certifications, profile } from "@/data/portfolio";
+import InspectFrame from "./InspectFrame";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { ArrowUpRightIcon, AwardIcon, LinkedinIcon } from "./icons";
@@ -6,7 +7,7 @@ import { ArrowUpRightIcon, AwardIcon, LinkedinIcon } from "./icons";
 const linkedin = profile.socials.find((social) => social.icon === "linkedin");
 
 const cardClass =
-  "group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/35 hover:bg-card-hover hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)]";
+  "inspect-outline group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/35 hover:bg-card-hover hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)]";
 
 const footerLinkClass =
   "mt-auto flex w-full items-center justify-between gap-3 border-t border-line-soft pt-4 text-sm font-medium text-foreground transition-colors group-hover:text-accent";
@@ -17,7 +18,15 @@ const footerIconClass =
 /** Licenses & certifications imported from LinkedIn. */
 export default function Certifications() {
   return (
-    <section id="certifications" className="relative py-28 sm:py-32">
+    <section
+      id="certifications"
+      className="inspect-frame relative py-28 sm:py-32"
+    >
+      <InspectFrame
+        name="Certifications"
+        spec="grid · 3 cols · credential cards"
+        dev={`<section id="certifications" className="grid gap-5 lg:grid-cols-3">`}
+      />
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
@@ -101,7 +110,7 @@ export default function Certifications() {
                 href={linkedin.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-dashed border-line-strong bg-transparent p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-card"
+                className="inspect-outline group relative flex h-full flex-col overflow-hidden rounded-3xl border border-dashed border-line-strong bg-transparent p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-card"
               >
                 <span className="grid h-11 w-11 place-items-center rounded-2xl border border-line bg-card text-muted transition-colors duration-300 group-hover:border-accent/30 group-hover:text-accent">
                   <LinkedinIcon className="h-5 w-5" />

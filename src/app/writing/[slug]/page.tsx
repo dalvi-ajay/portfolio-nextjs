@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import AccentText from "@/components/AccentText";
 import ContentBlocks from "@/components/ContentBlocks";
+import InspectFrame from "@/components/InspectFrame";
+import Monogram from "@/components/Monogram";
+import PageTransition from "@/components/PageTransition";
 import { SubpageFooter, SubpageHeader } from "@/components/SubpageChrome";
 import {
   ArrowRightIcon,
@@ -91,8 +95,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       />
       <SubpageHeader active="writing" />
 
-      <main className="relative flex-1">
-        <div
+      <PageTransition>
+        <main className="inspect-frame relative flex-1">
+          <InspectFrame
+            name="Article"
+            spec="long-form · 68ch measure"
+            dev={`<article class="note" data-slug="${article.slug}">`}
+            className="left-4 top-20 sm:left-6"
+          />
+          <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] overflow-hidden"
         >
@@ -103,6 +114,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <article className="mx-auto max-w-6xl px-5 pb-24 pt-12 sm:px-6 sm:pt-16">
           <Link
             href="/writing"
+            transitionTypes={["nav-back"]}
             className="group inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-accent"
           >
             <ArrowRightIcon className="h-3.5 w-3.5 rotate-180 transition-transform group-hover:-translate-x-0.5" />
@@ -121,7 +133,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               ))}
             </div>
             <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.07] tracking-tight text-foreground sm:text-5xl">
-              {article.title}
+              <AccentText text={article.title} accent={article.accent} />
             </h1>
             <p className="mt-5 text-lg leading-8 text-muted">
               {article.description}
@@ -190,9 +202,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 <div className="mt-16 max-w-[68ch] rounded-3xl border border-line bg-card p-6 sm:p-7">
                   <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                     <div className="flex items-start gap-4">
-                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent text-sm font-bold text-accent-contrast">
-                        {profile.initials}
-                      </span>
+                      <Monogram className="h-11 w-11" />
                       <div>
                         <p className="text-sm font-semibold text-foreground">
                           {profile.name}
@@ -235,7 +245,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 {next.slug !== article.slug ? (
                   <Link
                     href={`/writing/${next.slug}`}
-                    className="group mt-6 flex max-w-[68ch] flex-col gap-3 rounded-3xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/35 hover:bg-card-hover sm:flex-row sm:items-center sm:justify-between sm:p-7"
+                    transitionTypes={["nav-forward"]}
+                    data-cursor="Next note"
+                    className="inspect-outline group mt-6 flex max-w-[68ch] flex-col gap-3 rounded-3xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/35 hover:bg-card-hover sm:flex-row sm:items-center sm:justify-between sm:p-7"
                   >
                     <span>
                       <span className="block font-mono text-[11px] uppercase tracking-[0.18em] text-subtle">
@@ -252,7 +264,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </div>
           </div>
         </article>
-      </main>
+        </main>
+      </PageTransition>
 
       <SubpageFooter />
     </>

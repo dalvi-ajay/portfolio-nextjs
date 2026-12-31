@@ -1,4 +1,5 @@
 import { faqs, processSteps, profile } from "@/data/portfolio";
+import InspectFrame from "./InspectFrame";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import {
@@ -9,7 +10,12 @@ import {
 
 export default function HowItWorks() {
   return (
-    <section id="process" className="relative py-28 sm:py-32">
+    <section id="process" className="inspect-frame relative py-28 sm:py-32">
+      <InspectFrame
+        name="Process + FAQ"
+        spec="steps 4 · FAQ split 0.8fr / 1.2fr"
+        dev={`<section id="process" className="grid lg:grid-cols-[0.8fr_1.2fr]">`}
+      />
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
@@ -29,7 +35,7 @@ export default function HowItWorks() {
         <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((step, index) => (
             <Reveal key={step.title} delay={index * 90} className="h-full">
-              <li className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/35 hover:bg-card-hover">
+              <li className="inspect-outline group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/35 hover:bg-card-hover">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
                     Step {String(index + 1).padStart(2, "0")}
@@ -78,7 +84,7 @@ export default function HowItWorks() {
               </p>
               <h3 className="mt-5 max-w-sm text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl">
                 Questions,{" "}
-                <span className="text-gradient-accent">answered.</span>
+                <em className="accent-serif text-accent">answered.</em>
               </h3>
               <p className="mt-5 max-w-md leading-relaxed text-muted">
                 The things clients usually ask before we start. Have something
@@ -97,7 +103,7 @@ export default function HowItWorks() {
           </Reveal>
 
           <Reveal delay={100}>
-            <div className="divide-y divide-line-soft overflow-hidden rounded-3xl border border-line bg-card">
+            <div className="inspect-outline divide-y divide-line-soft overflow-hidden rounded-3xl border border-line bg-card">
               {faqs.map((faq) => (
                 <details key={faq.question} className="group">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-left text-[15px] font-medium text-foreground transition-colors hover:text-accent sm:px-6 [&::-webkit-details-marker]:hidden">

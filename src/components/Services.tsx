@@ -1,4 +1,5 @@
 import { services, type Service } from "@/data/portfolio";
+import InspectFrame from "./InspectFrame";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import {
@@ -19,7 +20,12 @@ const serviceIcons: Record<Service["icon"], typeof CodeIcon> = {
 
 export default function Services() {
   return (
-    <section id="services" className="relative py-28 sm:py-32">
+    <section id="services" className="inspect-frame relative py-28 sm:py-32">
+      <InspectFrame
+        name="Services"
+        spec="grid · 4 cols"
+        dev={`<section id="services" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">`}
+      />
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
@@ -44,7 +50,7 @@ export default function Services() {
                 delay={index * 90}
                 className="h-full"
               >
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/35 hover:bg-card-hover hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)] sm:p-7">
+                <article className="inspect-outline group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/35 hover:bg-card-hover hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)] sm:p-7">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-accent/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"

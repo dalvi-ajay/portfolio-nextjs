@@ -6,6 +6,8 @@ import {
   ArrowUpRightIcon,
   DownloadIcon,
 } from "@/components/icons";
+import InspectFrame from "@/components/InspectFrame";
+import PageTransition from "@/components/PageTransition";
 import PrintButton from "@/components/PrintButton";
 import {
   certifications,
@@ -61,8 +63,15 @@ function ResumeSection({
 
 export default function ResumePage() {
   return (
-    <main className="resume-page relative flex-1 px-4 py-6 sm:px-6 sm:py-10 print:p-0">
-      {/* Ambient background (screen only) */}
+    <PageTransition>
+      <main className="resume-page inspect-frame relative flex-1 px-4 py-6 sm:px-6 sm:py-10 print:p-0">
+        <InspectFrame
+          name="Résumé"
+          spec="A4 · print stylesheet"
+          dev={`<main class="resume-page">`}
+          className="left-1/2 top-0 hidden -translate-x-1/2 sm:block"
+        />
+        {/* Ambient background (screen only) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden print:hidden"
@@ -76,6 +85,7 @@ export default function ResumePage() {
         <div className="resume-toolbar flex flex-wrap items-center justify-between gap-3 print:hidden">
           <Link
             href="/"
+            transitionTypes={["nav-back"]}
             className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-foreground"
           >
             <ArrowRightIcon className="h-3.5 w-3.5 rotate-180" />
@@ -369,6 +379,7 @@ export default function ResumePage() {
           </footer>
         </article>
       </div>
-    </main>
+      </main>
+    </PageTransition>
   );
 }

@@ -1,4 +1,5 @@
 import { packages, whatsappUrl, type Package } from "@/data/portfolio";
+import InspectFrame from "./InspectFrame";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import {
@@ -22,7 +23,12 @@ const packageIcons: Record<Package["icon"], typeof CodeIcon> = {
 
 export default function Packages() {
   return (
-    <section id="packages" className="relative py-28 sm:py-32">
+    <section id="packages" className="inspect-frame relative py-28 sm:py-32">
+      <InspectFrame
+        name="Packages"
+        spec="grid · 3 cols · highlighted"
+        dev={`<section id="packages" className="grid gap-5 lg:grid-cols-3">`}
+      />
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
@@ -48,7 +54,7 @@ export default function Packages() {
                 className="h-full"
               >
                 <article
-                  className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)] sm:p-7 ${
+                  className={`inspect-outline group relative flex h-full flex-col overflow-hidden rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)] sm:p-7 ${
                     item.highlighted
                       ? "border-accent/35 bg-gradient-to-b from-accent/[0.07] to-card hover:border-accent/55"
                       : "border-line bg-card hover:border-accent/35 hover:bg-card-hover"

@@ -362,7 +362,7 @@ export const projects: Project[] = [
     category: "Web App · Portfolio",
     filters: ["Web App"],
     description:
-      "The site you're reading — a dark, editorial portfolio built with Next.js 16, React 19 and Tailwind CSS v4, with a command palette, interactive terminal, generated social cards and a résumé PDF pipeline.",
+      "The site you're reading — an editorial portfolio with a dark studio theme and a paper light edition, built with Next.js 16, React 19 and Tailwind CSS v4. Command palette, terminal, annotated case studies, Design/Dev inspect mode and a résumé PDF pipeline.",
     tags: ["Next.js", "React 19", "Tailwind CSS v4", "TypeScript"],
     // Live deployment comes next; the source is public on GitHub.
     liveUrl: "#",
