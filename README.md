@@ -9,6 +9,11 @@ A modern, responsive personal portfolio for **Ajay Dalvi** (Ajay Uttam Dalvi), F
 - **Scroll-reveal animations** — sections and cards fade and slide in as they enter the viewport
 - **Magnetic buttons** — primary CTAs lean toward the cursor (disabled for touch and reduced-motion users)
 - **Services** section — Web App Design, Responsive Website Design, Template Integration, Figma Design
+- **Freelance packages** section — Landing Page, Business Website, and Web App Front End starting points with ranges kept as honest "Custom quote" labels until real prices are published
+- **Process + FAQ** section — a four-step workflow (Discover → Design → Build → Launch) with deliverables, plus an accessible `<details>` FAQ and matching `FAQPage` JSON-LD
+- **Case studies** — dedicated `/work/[slug]` pages for **This Portfolio**, **Lyrikss**, and **Boat Headphones** with role, stack, status notes, on-page table of contents, next-case-study link, and generated OG images. Project cards link straight to their case study
+- **Writing section** — `/writing` index and `/writing/[slug]` articles rendered from typed data, with reading time, tags, sticky TOC, author card, `BlogPosting` JSON-LD, and generated OG images
+- **WhatsApp CTA** — every WhatsApp link is built from `profile.whatsapp` (`https://wa.me/918805400969`) and appears in Contact, Packages, case-study CTAs, the command palette, and the terminal. Set `profile.whatsapp` to `""` to hide all of them
 - **Testimonials carousel** — auto-playing, with dots, arrows, pause on hover/focus, and reduced-motion support. It is hidden automatically while `testimonials` is empty (the nav, command palette, terminal, and 404 page omit it too)
 - **Working contact form** — client-side validation, optional JSON endpoint, or `mailto:` fallback
 - **Animated gradient borders** — a slowly rotating accent ring around the hero code card, portrait, contact form, and GitHub card, plus a hover ring on every project card
@@ -17,18 +22,18 @@ A modern, responsive personal portfolio for **Ajay Dalvi** (Ajay Uttam Dalvi), F
 - **Scrollspy navigation** — the active nav pill slides to whichever section you're reading, with `aria-current="location"`
 - **Scroll-linked experience & education timeline** — work history plus MCA, BCA, HSC, and SSC entries; the accent line draws itself down the rail and lights each dot as you scroll
 - **Licenses & certifications** — five credentials imported from LinkedIn (Anthropic, Google, Microsoft, House of #EdTech Podcast, OpenAI) with issued/expiry dates, credential IDs, and public verification links, plus a link to the full LinkedIn list
-- **GitHub live stats** — profile, repos, followers, contributions, and a full contribution heatmap. Fetched on the server and cached for an hour (`"use cache"` + `cacheLife`), so the section renders with real data and no loading skeleton — with a browser-fetch fallback if the server request fails
+- **GitHub live stats** — profile, repos, followers, contributions, a full contribution heatmap, and **recent repositories** with description, language, and stars. Fetched on the server and cached for an hour (`"use cache"` + `cacheLife`), so the section renders with real data and no loading skeleton — with a browser-fetch fallback if the server request fails. The GitHub card also links out to LinkedIn
 - **Résumé page & PDF** — a print-friendly `/resume` page rendered from the same data (summary, experience, education, certifications, projects, toolkit), a generated `public/resume.pdf` download (`npm run resume`), and downloads linked from the hero, contact section, command palette, terminal, and 404 page
-- **Contact CTAs** — email, phone call (`tel:` link), and résumé download. A "Book a call" scheduling link can be enabled with `profile.bookingUrl` (it then appears in the contact section, command palette, and terminal)
-- **SEO foundation** — `metadataBase`, canonical URLs, Open Graph + Twitter cards, `sitemap.xml`, `robots.txt`, and `ProfilePage` / `Person` JSON-LD
-- **Dynamic OG images** — 1200×630 social cards generated at build time with `next/og` (one for the home page, one for `/resume`)
-- **Terminal-themed 404 page** — server-rendered `not-found.tsx` with links back to the home page, work, and résumé
-- **Terminal easter egg** — press `` ` `` (or use the footer / command palette) to open a working mini terminal with `help`, `whoami`, `projects`, `skills`, `theme`, `open <section>`, `sudo hire-me`, and more
-- **Project filter tabs** — filter live work by All / Web App / Template / E-commerce / Game, with animated card transitions and live counts
+- **Contact CTAs** — email, WhatsApp, phone call (`tel:` link), and résumé download. A "Book a call" scheduling link can be enabled with `profile.bookingUrl` (it then appears in the contact section, command palette, and terminal)
+- **SEO foundation** — `metadataBase`, canonical URLs, Open Graph + Twitter cards, `sitemap.xml` (home, case studies, writing, articles, résumé), `robots.txt`, `ProfilePage` / `Person` JSON-LD with `hasCredential`, `FAQPage`, `Article` / `BlogPosting` and `Blog` JSON-LD
+- **Dynamic OG images** — 1200×630 social cards generated at build time with `next/og` for the home page, `/resume`, `/writing`, every article, and every case study
+- **Terminal-themed 404 page** — server-rendered `not-found.tsx` with links back to the home page, work, writing, and résumé
+- **Terminal easter egg** — press `` ` `` (or use the footer / command palette) to open a working mini terminal with `help`, `whoami`, `projects`, `packages`, `process` / `faq`, `writing`, `skills`, `theme`, `open <section>`, `sudo hire-me`, and more
+- **Project filter tabs** — filter work by All / Web App / Template / E-commerce / Game, with animated card transitions and live counts
 - Hero with an interactive particle constellation, animated code card, and scrolling skills marquee
 - Featured projects grid with real project screenshots, 3D tilt, and a cursor-following spotlight
 - Animated stat counters that count up when scrolled into view
-- **Command palette** (`Ctrl+K` / `⌘K`) for quick navigation, social links (built from `profile.socials`), call/booking, résumé download, theme switching, "open terminal", and "copy email"
+- **Command palette** (`Ctrl+K` / `⌘K`) for quick navigation (including Packages, Process & FAQ, Writing), social links (built from `profile.socials`), WhatsApp, call/booking, résumé download, theme switching, "open terminal", and "copy email"
 - Scroll progress bar with glowing accent gradient
 - About section with stats, toolkit, and portrait
 - Experience & education timeline
@@ -70,34 +75,50 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Customizing your content
 
-Everything on the page is driven by one file:
+Most page content is driven by one file:
 
 **`src/data/portfolio.ts`**
 
 Edit it to update:
 
-- `profile` — name, full legal name, role, location, email, phone numbers, postal address, availability, headline, intro, résumé and booking URLs, and social links (GitHub, LinkedIn, Twitter, Instagram, Facebook, email)
+- `profile` — name, full legal name, role, location, email, phone numbers, `whatsapp` (digits only, international format), postal address, availability, headline, intro, résumé and booking URLs, and social links (GitHub, LinkedIn, Twitter, Instagram, Facebook, email)
   - `profile.roles` — the list the hero typewriter cycles through (the first one is shown immediately and stays as the static fallback for reduced-motion users)
   - `profile.githubUsername` — the GitHub handle used by the live stats widget (currently `dalvi-ajay`)
   - `profile.resumeUrl` — the PDF résumé (default `/resume.pdf`); set to `"#"` to hide every résumé link
   - `profile.bookingUrl` — a Cal.com / Calendly link shown as **Book a call** in Contact, the command palette, and the terminal. Set to `"#"` (default) to hide it — Contact then shows a phone **Call** button using `profile.phone` instead
+  - `profile.whatsapp` — WhatsApp number without `+` or spaces (default `918805400969`). Drives `whatsappUrl` (pre-filled chat link) and `whatsappPlainUrl`; set to `""` to hide every WhatsApp link
 - `about` — paragraphs for the About section
 - `stats` — quick numbers under About
 - `skillGroups` — chips shown in the "My toolkit" card
 - `marqueeSkills` — skills in the scrolling strip under the hero
-- `projects` — six live projects: title, category, `filters` (e.g. `["Web App"]`), description, tags, `liveUrl` / `sourceUrl` (leave as `"#"` to hide a link), and `image` (a 16:10 screenshot in `public/projects/`). The filter tabs themselves are the `FILTERS` list in `src/components/Projects.tsx`
+- `projects` — seven projects: title, category, `filters` (e.g. `["Web App"]`), description, tags, `liveUrl` / `sourceUrl` (leave as `"#"` to hide a link), `image` (a 16:10 screenshot in `public/projects/`), and optional `caseStudy` (slug of a case study in `src/data/case-studies.ts`). The filter tabs themselves are the `FILTERS` list in `src/components/Projects.tsx`
 - `services` — service cards (icon: `"code"`, `"palette"`, `"server"`, `"gauge"`, or `"layers"`)
+- `packages` — freelance packages shown in the Packages section, terminal, and palette. `price` and `billing` are intentionally honest `"Custom quote"` / `"Scoped per project"` labels — replace them with real numbers only when you are ready to publish rates
+- `processSteps` — the four Discover / Design / Build / Launch steps and their deliverables
+- `faqs` — questions and answers rendered as an accessible `<details>` list and exported as `FAQPage` structured data. Review the copy so revision rounds, payment schedule, and timelines match how you actually work
 - `testimonials` — real client quotes for the carousel. Currently empty (`[]`), so the section and all its links are hidden; add entries to turn it on
 - `experience` — work history shown first in the timeline
 - `education` — MCA, BCA, HSC, and SSC entries shown after experience in the timeline and in the résumé's Education section
 - `certifications` — licenses & certifications (title, issuer, `issued`, optional `expires` and `credentialId`, and the public `url` used for "Verify credential"). They power the Certifications section, the résumé, the command palette, the terminal (`certifications` / `certs`), and the JSON-LD `hasCredential` list
 
+### Case studies and writing
+
+Longer-form content lives in separate typed data files:
+
+- **`src/data/case-studies.ts`** — case studies rendered at `/work/[slug]`. Each entry has `slug`, `projectTitle` (matching a `projects[].title` so the stack chips and live/source links stay in sync), `eyebrow`, `headline`, `summary`, `role`, optional `status`, and ordered `sections`. Sections use shared content blocks (`paragraph`, `list`, optional `ordered`, `callout`, `quote`, `code`) defined in `src/data/content.ts`; wrap any token in backticks (`` `src/data/portfolio.ts` ``) inside prose, list items or callouts to render it as inline code. Every fact should stay grounded in what was actually built — no invented metrics or outcomes. Current slugs: `portfolio`, `lyrikss`, `boat-headphones`
+- **`src/data/writing.ts`** — articles rendered at `/writing` and `/writing/[slug]`. Each entry has `slug`, `title`, `description`, `date` (ISO `YYYY-MM-DD`), `tags`, and `sections`. Reading time is calculated automatically (~200 words per minute)
+
+Both routes are statically generated with `generateStaticParams`. Because Next.js Cache Components streams pages with a 200 status before `notFound()` runs, `src/proxy.ts` checks the slug against those same data files first and rewrites unknown `/work/<slug>` and `/writing/<slug>` URLs to the not-found route, so they return a real 404. Add a case study by adding a new object there (and optionally setting `caseStudy` on the matching project), add an article by adding an object to `articles`; the proxy, sitemap, writing index, terminal output, and OG images update automatically.
+
 ### GitHub stats
 
-The **Building in public** section is rendered on the server: `src/lib/github.ts` fetches your public GitHub profile and contribution calendar inside a cached function (`"use cache"` + `cacheLife("hours")`), so every visitor gets fully rendered stats with no loading skeleton and GitHub is only called about once an hour instead of once per visitor:
+The **Building in public** section is rendered on the server: `src/lib/github.ts` fetches your public GitHub profile, contribution calendar, and repositories inside a cached function (`"use cache"` + `cacheLife("hours")`), so every visitor gets fully rendered stats with no loading skeleton and GitHub is only called about once an hour instead of once per visitor:
 
 - `https://api.github.com/users/<githubUsername>`
 - `https://github-contributions-api.jogruber.de/v4/<githubUsername>?y=last`
+- `https://api.github.com/users/<githubUsername>/repos?per_page=100&sort=pushed`
+
+The **Recent repositories** cards show the four most recently pushed original (non-fork, non-archived) repositories with description, language, and stars. Shared types and pure helpers live in `src/lib/github-shared.ts` so the client fallback can import them without pulling in server-only `next/cache` code.
 
 If the server request fails (or the build is offline), the section still builds — the client component falls back to fetching the same endpoints from the browser and shows a friendly error card with a retry button. Make sure `profile.githubUsername` points at your real account; an account with no public activity will show zeros.
 
@@ -119,11 +140,11 @@ To hide all résumé links instead, set `profile.resumeUrl: "#"` (the `/resume` 
 
 Set `NEXT_PUBLIC_SITE_URL` in `.env.local` to your real domain (no trailing slash) before deploying — it drives canonical URLs, Open Graph URLs, `sitemap.xml`, `robots.txt`, and JSON-LD. It is baked in at build time, so rebuild after changing it; without it, the site falls back to `https://ajaydalvi.dev` (`src/lib/site.ts`).
 
-- **Metadata** lives in `src/app/layout.tsx` (`metadataBase`, title template, Open Graph, Twitter card, robots) plus per-page `metadata` exports in `src/app/page.tsx` (canonical `/`, JSON-LD) and `src/app/resume/page.tsx` (canonical `/resume`)
-- **Structured data** — `ProfilePage` wrapping a `Person` (name, alternate name, role, email, phone, postal address, employer, universities, certifications via `hasCredential`, skills, and social profiles) is injected from `src/app/page.tsx`; update it if your details differ
-- **Social cards** — `src/app/opengraph-image.tsx` and `src/app/resume/opengraph-image.tsx` render 1200×630 PNGs at build time with `next/og` using the shared card in `src/lib/og.tsx`. Change your name, headline, or `NEXT_PUBLIC_SITE_URL` and they follow automatically
-- **`/sitemap.xml`** lists `/` and `/resume` (cached with `cacheLife("days")`); **`/robots.txt`** allows everything and points to the sitemap
-- **`src/app/not-found.tsx`** is a terminal-styled 404 page with links to home, work, and the résumé — it is server-rendered and returns a real 404 status
+- **Metadata** lives in `src/app/layout.tsx` (`metadataBase`, title template, Open Graph, Twitter card, robots) plus per-page `metadata` / `generateMetadata` exports in `src/app/page.tsx`, `src/app/resume/page.tsx`, `src/app/writing/page.tsx`, `src/app/writing/[slug]/page.tsx`, and `src/app/work/[slug]/page.tsx`
+- **Structured data** — `ProfilePage` wrapping a `Person` (name, alternate name, role, email, phone, postal address, employer, universities, certifications via `hasCredential`, skills, and social profiles) and `FAQPage` are injected from `src/app/page.tsx`; case studies emit `Article`, the writing index emits `Blog`, and each article emits `BlogPosting`
+- **Social cards** — `opengraph-image.tsx` files use the shared 1200×630 card in `src/lib/og.tsx`: home, `/resume`, `/writing`, each `/writing/[slug]`, and each `/work/[slug]`. Change your name, headline, or `NEXT_PUBLIC_SITE_URL` and they follow automatically
+- **`/sitemap.xml`** lists `/`, the three case studies, `/writing`, the three articles, and `/resume` (cached with `cacheLife("days")`); **`/robots.txt`** allows everything and points to the sitemap
+- **`src/app/not-found.tsx`** is a terminal-styled 404 page with links to home, work, writing, and the résumé — it is server-rendered and returns a real 404 status (unknown case-study/article slugs do too)
 
 ### Terminal commands
 
@@ -131,18 +152,21 @@ Open the terminal with the `` ` `` key, the footer **`>_ terminal`** link, or th
 
 | Command | What it does |
 | --- | --- |
-| `help` | List all commands |
+| `help` / `?` | List all commands |
 | `whoami` | Quick intro, location, status, motto |
 | `skills` / `stack` | Your `skillGroups` |
-| `projects` / `work` | Featured projects |
+| `projects` / `work` | Featured projects, including case-study paths |
 | `services` | Service cards |
+| `packages` | Freelance packages and quote notes |
+| `process` / `faq` | Process steps and FAQ questions |
+| `writing` | Articles with dates, reading time, and paths |
 | `certifications` / `certs` | Licenses & certifications with issuer, dates, and verification links |
 | `socials` | Social links |
-| `contact` | Email, phone numbers, location, and booking link (if set) |
+| `contact` | Email, phone numbers, WhatsApp link, location, and booking link (if set) |
 | `resume` | Open the résumé PDF in a new tab |
 | `book` | Open the booking page in a new tab (only when `profile.bookingUrl` is set; otherwise explains it isn't set up) |
-| `ls` | List the sections of the site |
-| `open <section>` | Close the terminal and scroll to a section (e.g. `open work`) |
+| `ls` | List the sections of the site (`packages/`, `process/`, `writing/`, …) |
+| `open <section>` | Close the terminal and scroll to a section (e.g. `open work`, `open writing`) |
 | `theme` | Toggle light / dark mode |
 | `date` | Current date and time |
 | `echo <text>` | Repeat text back |
@@ -170,7 +194,7 @@ The saved theme is applied by a tiny inline script in `src/app/layout.tsx` befor
 
 Your portrait lives at `public/images/portrait.jpg` (currently 1000×1250px JPEG, 4:5) and is shown in the About section. Replace that file (keep the same name) to swap in a different photo, or update the `next/image` source in `src/components/About.tsx`. Keep it around 1000×1250px (4:5) and compressed to under ~300KB.
 
-Project cover images live in `public/projects/` as 1280×800 (16:10) JPEGs and are referenced by the `image` field of each project in `src/data/portfolio.ts`. `lyrikss.jpg` and `boat-headphones.jpg` are designed cover images (the Lyrikss API backend is currently offline and the Boat demo deployment returns a 500 error, so its live link is hidden), while the others are screenshots of the live sites.
+Project cover images live in `public/projects/` as 1280×800 (16:10) JPEGs and are referenced by the `image` field of each project in `src/data/portfolio.ts`. `portfolio.jpg` is a screenshot of this site's homepage; `lyrikss.jpg` and `boat-headphones.jpg` are designed cover images (the Lyrikss API backend is currently offline and the Boat demo deployment returns a 500 error, so its live link is hidden), while the others are screenshots of the live sites.
 
 ### Accent icon
 
@@ -180,6 +204,7 @@ The lime accent also lives in the SVG text color in `src/app/icon.svg` (the favi
 
 ```
 public/
+  projects/portfolio.jpg # Homepage screenshot used by the "This Portfolio" project card
   resume.pdf             # Generated from /resume with `npm run resume`
 scripts/
   generate-resume.mjs    # Headless-Chrome PDF generator (npm run resume)
@@ -188,7 +213,7 @@ src/
     globals.css          # Tailwind theme, light/dark tokens, paper tokens, print styles
     icon.svg             # Favicon
     layout.tsx           # Fonts, metadata, viewport, theme bootstrap script
-    page.tsx             # Home composition, canonical + JSON-LD
+    page.tsx             # Home composition, canonical + ProfilePage/FAQPage JSON-LD
     not-found.tsx        # Terminal-themed 404 page
     opengraph-image.tsx  # 1200×630 home social card (next/og)
     robots.ts            # /robots.txt
@@ -196,6 +221,17 @@ src/
     resume/
       page.tsx           # Print-friendly résumé page
       opengraph-image.tsx# 1200×630 résumé social card
+    work/
+      [slug]/
+        page.tsx         # Case study page (generateStaticParams, notFound for unknown slugs)
+        opengraph-image.tsx # 1200×630 case-study social card
+    writing/
+      page.tsx           # Writing index / article list
+      opengraph-image.tsx# 1200×630 writing-index social card
+      [slug]/
+        page.tsx         # Article page (generateStaticParams, notFound for unknown slugs)
+        opengraph-image.tsx # 1200×630 article social card
+  proxy.ts               # Returns real 404s for unknown case-study/article slugs
   components/
     Nav.tsx              # Sticky glass navigation with scrollspy pill (theme toggle, quick nav)
     ThemeToggle.tsx      # Light / dark switch
@@ -211,28 +247,37 @@ src/
     CommandTrigger.tsx   # Nav button that opens the palette
     TiltCard.tsx         # 3D tilt + spotlight wrapper for cards
     CountUp.tsx          # Animated stat counters
-    Projects.tsx         # Filterable project cards with real screenshot previews
+    Projects.tsx         # Filterable project cards with screenshot previews + case-study links
     Services.tsx         # Service cards
+    Packages.tsx         # Freelance packages section
+    HowItWorks.tsx       # Process steps + FAQ section
     About.tsx            # Bio, portrait, stats, toolkit
     Experience.tsx       # Scroll-linked experience & education timeline
     Certifications.tsx   # Licenses & certifications cards from LinkedIn
     GitHubActivity.tsx   # "Building in public" section wrapper (async, server-fetched)
-    GitHubStats.tsx      # GitHub profile, stats, and heatmap (server data + client fallback)
+    GitHubStats.tsx      # GitHub profile, stats, heatmap, recent repositories (server data + client fallback)
+    Writing.tsx          # Home-page writing preview cards
+    ContentBlocks.tsx    # Shared paragraph/list/callout/quote/code renderer for long-form pages
+    SubpageChrome.tsx    # Sticky header + compact footer for case studies, writing and articles
     PrintButton.tsx      # Print button on the /resume page
     Testimonials.tsx     # Auto-playing testimonial carousel
-    Contact.tsx          # Contact section with CTA + form
+    Contact.tsx          # Contact section with CTA + form (email, WhatsApp, call/booking)
     ContactForm.tsx      # Validated contact form (endpoint or mailto fallback)
     Terminal.tsx         # Interactive terminal easter egg (` key)
     TerminalTrigger.tsx  # Footer button that opens the terminal
     Footer.tsx
     SectionHeading.tsx
-    icons.tsx            # Inline SVG icons
+    icons.tsx            # Inline SVG icons (including WhatsApp, package, help, pen)
   data/
-    portfolio.ts         # ← All your content lives here
+    portfolio.ts         # ← All your content lives here (profile, projects, packages, process, FAQs, …)
+    case-studies.ts      # Case studies at /work/[slug]
+    writing.ts           # Articles at /writing and /writing/[slug]
+    content.ts           # Shared content-block types, reading time and date helpers
   lib/
     theme.ts             # Theme get/set/toggle helpers + localStorage persistence
     site.ts              # Public site URL (NEXT_PUBLIC_SITE_URL)
     github.ts            # Cached server-side GitHub fetch (getGitHubData)
+    github-shared.ts     # GitHub types + pure helpers safe for the browser bundle
     og.tsx               # Shared 1200×630 social card (next/og)
 ```
 
@@ -240,4 +285,4 @@ src/
 
 The easiest option is [Vercel](https://vercel.com/new): import the repository, and the defaults work with no configuration. Any Node.js host that supports Next.js works as well — run `npm run build` and `npm run start`.
 
-Before going live, set `NEXT_PUBLIC_SITE_URL` to your real domain or deployment URL (see `.env.example`; the current fallback `https://ajaydalvi.dev` is a placeholder), regenerate `public/resume.pdf` with `npm run resume` after your final content edits, and optionally add a booking link (`profile.bookingUrl`) and real testimonials (`testimonials`) in `src/data/portfolio.ts`.
+Before going live, set `NEXT_PUBLIC_SITE_URL` to your real domain or deployment URL (see `.env.example`; the current fallback `https://ajaydalvi.dev` is a placeholder), regenerate `public/resume.pdf` with `npm run resume` after your final content edits, and optionally add a booking link (`profile.bookingUrl`) and real testimonials (`testimonials`) in `src/data/portfolio.ts`. The contact form also needs a real endpoint (`NEXT_PUBLIC_CONTACT_ENDPOINT`) if you want enquiries to arrive without opening the visitor's mail app.

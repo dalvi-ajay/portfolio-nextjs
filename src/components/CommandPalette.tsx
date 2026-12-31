@@ -7,7 +7,7 @@ import {
   type ComponentType,
   type SVGProps,
 } from "react";
-import { profile, testimonials } from "@/data/portfolio";
+import { profile, testimonials, whatsappUrl } from "@/data/portfolio";
 import { toggleTheme } from "@/lib/theme";
 import {
   ActivityIcon,
@@ -20,15 +20,19 @@ import {
   CodeIcon,
   CopyIcon,
   DownloadIcon,
+  HelpIcon,
   HomeIcon,
   LayersIcon,
   MailIcon,
+  PackageIcon,
+  PenIcon,
   PhoneIcon,
   QuoteIcon,
   SearchIcon,
   SunIcon,
   TerminalIcon,
   UserIcon,
+  WhatsAppIcon,
   socialIcons,
 } from "./icons";
 
@@ -187,6 +191,26 @@ export default function CommandPalette() {
       run: () => goTo("#services"),
     },
     {
+      id: "packages",
+      label: "Packages",
+      hint: "Freelance scopes & quotes",
+      group: "Navigate",
+      keywords:
+        "packages pricing plans hire freelance quote landing page business website web app",
+      icon: PackageIcon,
+      run: () => goTo("#packages"),
+    },
+    {
+      id: "process",
+      label: "How I work & FAQ",
+      hint: "Process, timelines & answers",
+      group: "Navigate",
+      keywords:
+        "process faq questions how it works workflow timeline revisions payments handover",
+      icon: HelpIcon,
+      run: () => goTo("#process"),
+    },
+    {
       id: "about",
       label: "About",
       hint: "Bio, photo, stats & toolkit",
@@ -238,6 +262,16 @@ export default function CommandPalette() {
         ]
       : []),
     {
+      id: "writing",
+      label: "Writing",
+      hint: "Notes on building for the web",
+      group: "Navigate",
+      keywords:
+        "writing blog articles notes journal posts nextjs figma react",
+      icon: PenIcon,
+      run: () => goTo("#writing"),
+    },
+    {
       id: "contact",
       label: "Contact",
       hint: "Get in touch",
@@ -273,6 +307,19 @@ export default function CommandPalette() {
             },
           },
         ]),
+    ...(whatsappUrl !== "#"
+      ? [
+          {
+            id: "whatsapp",
+            label: "Chat on WhatsApp",
+            hint: "Quick message",
+            group: "Connect" as const,
+            keywords: "whatsapp chat message quick hire freelance contact",
+            icon: WhatsAppIcon,
+            run: () => openExternal(whatsappUrl),
+          },
+        ]
+      : []),
     {
       id: "email",
       label: "Send email",
@@ -441,7 +488,7 @@ export default function CommandPalette() {
                     No results for &ldquo;{query.trim()}&rdquo;
                   </p>
                   <p className="mt-1.5 text-xs text-neutral-500">
-                    Try &ldquo;projects&rdquo;, &ldquo;github&rdquo;, or
+                    Try &ldquo;projects&rdquo;, &ldquo;packages&rdquo;, or
                     &ldquo;email&rdquo;
                   </p>
                 </div>

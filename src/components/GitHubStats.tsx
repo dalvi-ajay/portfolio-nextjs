@@ -9,16 +9,20 @@ import {
   type SVGProps,
 } from "react";
 import { profile } from "@/data/portfolio";
-import type {
-  ContributionDay,
-  GitHubData,
-  GitHubUser,
-} from "@/lib/github";
+import {
+  getNotableRepos,
+  parseGitHubPayload,
+  type ContributionDay,
+  type GitHubData,
+  type GitHubUser,
+} from "@/lib/github-shared";
 import {
   ActivityIcon,
   ArrowUpRightIcon,
   BookIcon,
   GithubIcon,
+  LinkedinIcon,
+  StarIcon,
   UserIcon,
   UsersIcon,
 } from "./icons";
@@ -33,12 +37,17 @@ type LoadState =
   | { status: "error" };
 
 async function fetchGitHub(username: string): Promise<GitHubData> {
-  const [userResponse, contributionsResponse] = await Promise.all([
-    fetch(`https://api.github.com/users/${encodeURIComponent(username)}`),
-    fetch(
-      `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`
-    ),
-  ]);
+  const encoded = encodeURIComponent(username);
+  const [userResponse, contributionsResponse, reposResponse] =
+    await Promise.all([
+      fetch(`https://api.github.com/users/${encoded}`),
+      fetch(
+        `https://github-contributions-api.jogruber.de/v4/${encoded}?y=last`
+      ),
+      fetch(
+        `https://api.github.com/users/${encoded}/repos?per_page=100&sort=pushed`
+      ).catch(() => null),
+    ]);
 
   if (!userResponse.ok || !contributionsResponse.ok) {
     throw new Error("GitHub request failed");
@@ -49,16 +58,12 @@ async function fetchGitHub(username: string): Promise<GitHubData> {
     total?: { lastYear?: number };
     contributions?: ContributionDay[];
   };
+  const reposPayload =
+    reposResponse && reposResponse.ok ? await reposResponse.json() : [];
 
-  if (!Array.isArray(contributionsPayload.contributions)) {
-    throw new Error("Unexpected contributions response");
-  }
-
-  return {
-    user,
-    contributions: contributionsPayload.contributions,
-    total: contributionsPayload.total?.lastYear ?? 0,
-  };
+  const data = parseGitHubPayload(user, contributionsPayload, reposPayload);
+  if (!data) throw new Error("Unexpected contributions response");
+  return data;
 }
 
 // Keep successful responses at module level so re-mounts don't re-hit the API
@@ -108,6 +113,17 @@ const HEAT_CLASS = [
   "bg-[var(--heat-3)]",
   "bg-[var(--heat-4)]",
 ];
+
+// Rough GitHub language colours for the small repository dots.
+const LANGUAGE_COLORS: Record<string, string> = {
+  TypeScript: "#3178c6",
+  JavaScript: "#f1e05a",
+  HTML: "#e34c26",
+  CSS: "#563d7c",
+  Kotlin: "#a97bff",
+  Java: "#b07219",
+  Python: "#3572a5",
+};
 
 function buildCalendar(days: ContributionDay[]) {
   // Pad the start of the first week so columns always run Sunday → Saturday.
@@ -290,8 +306,12 @@ export default function GitHubStats({
     );
   }
 
-  const { user, contributions, total } = state.data;
+  const { user, contributions, total, repos } = state.data;
   const { cells, weeks, months } = buildCalendar(contributions);
+  const notable = getNotableRepos(repos ?? []);
+  const linkedin = profile.socials.find(
+    (social) => social.icon === "linkedin"
+  );
 
   return (
     <div className="glow-ring glow-ring-subtle rounded-3xl border border-line bg-gradient-to-b from-card-hover to-card p-6 sm:p-8">
@@ -322,16 +342,29 @@ export default function GitHubStats({
           </div>
         </div>
 
-        <a
-          href={user.html_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-line bg-card px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:bg-card-hover hover:text-foreground"
-        >
-          <GithubIcon className="h-3.5 w-3.5" />
-          View profile
-          <ArrowUpRightIcon className="h-3.5 w-3.5" />
-        </a>
+        <div className="flex shrink-0 flex-wrap items-center gap-2 self-start">
+          <a
+            href={user.html_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:bg-card-hover hover:text-foreground"
+          >
+            <GithubIcon className="h-3.5 w-3.5" />
+            View profile
+            <ArrowUpRightIcon className="h-3.5 w-3.5" />
+          </a>
+          {linkedin ? (
+            <a
+              href={linkedin.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-accent/40 hover:bg-card-hover hover:text-accent"
+            >
+              <LinkedinIcon className="h-3.5 w-3.5" />
+              LinkedIn
+            </a>
+          ) : null}
+        </div>
       </div>
 
       {/* Stats */}
@@ -429,6 +462,79 @@ export default function GitHubStats({
           </div>
         </div>
       </div>
+
+      {/* Recent repositories */}
+      {notable.length > 0 ? (
+        <div className="mt-7 border-t border-line-soft pt-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-subtle">
+              Recent repositories
+            </p>
+            <a
+              href={`https://github.com/${username}?tab=repositories`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-[11px] text-subtle transition-colors hover:text-accent"
+            >
+              All repositories
+              <ArrowUpRightIcon className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {notable.map((repo) => (
+              <li key={repo.id} className="h-full">
+                <a
+                  href={repo.html_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full flex-col rounded-2xl border border-line-soft bg-card px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/35 hover:bg-card-hover"
+                >
+                  <span className="flex items-start justify-between gap-3">
+                    <span className="flex min-w-0 items-center gap-2 text-sm font-semibold text-foreground transition-colors group-hover:text-accent">
+                      <BookIcon className="h-4 w-4 shrink-0 text-accent" />
+                      <span className="truncate">{repo.name}</span>
+                    </span>
+                    <ArrowUpRightIcon className="h-4 w-4 shrink-0 text-subtle transition-colors group-hover:text-accent" />
+                  </span>
+
+                  <span className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-muted">
+                    {repo.description ?? "No description yet."}
+                  </span>
+
+                  <span className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-subtle">
+                    {repo.language ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <span
+                          aria-hidden="true"
+                          className="h-2 w-2 rounded-full"
+                          style={{
+                            backgroundColor:
+                              LANGUAGE_COLORS[repo.language] ?? "var(--accent)",
+                          }}
+                        />
+                        {repo.language}
+                      </span>
+                    ) : null}
+                    {repo.stargazers_count > 0 ? (
+                      <span className="inline-flex items-center gap-1">
+                        <StarIcon className="h-3 w-3 text-accent" />
+                        {repo.stargazers_count}
+                      </span>
+                    ) : null}
+                    {repo.forks_count > 0 ? (
+                      <span>
+                        {repo.forks_count} fork
+                        {repo.forks_count === 1 ? "" : "s"}
+                      </span>
+                    ) : null}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </div>
   );
 }

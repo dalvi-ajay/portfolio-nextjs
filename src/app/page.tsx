@@ -8,15 +8,19 @@ import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 import GitHubActivity from "@/components/GitHubActivity";
 import Hero from "@/components/Hero";
+import HowItWorks from "@/components/HowItWorks";
 import Nav from "@/components/Nav";
+import Packages from "@/components/Packages";
 import Projects from "@/components/Projects";
 import ScrollProgress from "@/components/ScrollProgress";
 import Services from "@/components/Services";
 import Terminal from "@/components/Terminal";
 import Testimonials from "@/components/Testimonials";
+import Writing from "@/components/Writing";
 import {
   certifications,
   education,
+  faqs,
   profile,
   skillGroups,
   testimonials,
@@ -82,6 +86,20 @@ const jsonLd = {
   },
 };
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${siteUrl}/#faq`,
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+
 export default function Home() {
   return (
     <>
@@ -89,6 +107,12 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
         }}
       />
       <ScrollProgress />
@@ -111,11 +135,14 @@ export default function Home() {
         <Hero />
         <Projects />
         <Services />
+        <Packages />
+        <HowItWorks />
         <About />
         <Experience />
         <Certifications />
         <GitHubActivity />
         {testimonials.length > 0 ? <Testimonials /> : null}
+        <Writing />
         <Contact />
       </main>
       <Footer />

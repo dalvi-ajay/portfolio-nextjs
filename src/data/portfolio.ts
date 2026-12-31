@@ -25,6 +25,9 @@ export const profile = {
   phoneDisplay: "+91 88054 00969",
   phoneAlt: "+919284580696",
   phoneAltDisplay: "+91 92845 80696",
+  // WhatsApp number in international format without "+" or spaces.
+  // Set to "" to hide every WhatsApp link on the site.
+  whatsapp: "918805400969",
   address: {
     street: "At.post-Nidhal, Tel-Khatav, Dist-Satara",
     locality: "Nidhal, Satara",
@@ -32,7 +35,7 @@ export const profile = {
     postalCode: "415023",
     country: "IN",
   },
-  availability: "Available for freelance projects",
+  availability: "Open to full-time roles & freelance projects",
   headline: "I build fast, responsive websites that feel effortless.",
   intro:
     "I'm a Front-End Developer with 2+ years of experience turning designs into responsive, high-performance websites and web apps. I work with React.js, Next.js, Redux, JavaScript and Tailwind CSS, and I care about the details that make an interface fast, accessible and a joy to use.",
@@ -72,7 +75,7 @@ export const about = [
 export const stats = [
   { value: "2+", label: "Years of experience" },
   { value: "50+", label: "Happy clients" },
-  { value: "6", label: "Live projects" },
+  { value: "7", label: "Featured projects" },
   { value: "100%", label: "Curiosity" },
 ];
 
@@ -165,6 +168,166 @@ export const services: Service[] = [
   },
 ];
 
+/** Pre-filled WhatsApp chat link built from profile.whatsapp (or "#" when unset). */
+export const whatsappUrl = profile.whatsapp
+  ? `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(
+      "Hi Ajay, I'd like to discuss a project."
+    )}`
+  : "#";
+
+/** Plain wa.me link without a pre-filled message (used in the terminal). */
+export const whatsappPlainUrl = profile.whatsapp
+  ? `https://wa.me/${profile.whatsapp}`
+  : "#";
+
+export type Package = {
+  icon: Service["icon"];
+  name: string;
+  tagline: string;
+  /** Pricing label. Edit to e.g. "From ₹15,000" once you have rates. */
+  price: string;
+  billing: string;
+  description: string;
+  features: string[];
+  highlighted?: boolean;
+  badge?: string;
+};
+
+// Freelance starting points. Prices are intentionally "Custom quote" —
+// update `price` / `billing` with real numbers only when you're ready to
+// publish them.
+export const packages: Package[] = [
+  {
+    icon: "gauge",
+    name: "Landing Page",
+    tagline: "One page, built to convert.",
+    price: "Custom quote",
+    billing: "Scope & timeline agreed up front",
+    description:
+      "A focused, fast landing page for a product, service or campaign — designed and built to turn visitors into enquiries.",
+    features: [
+      "Figma-to-code or a fresh page design",
+      "Mobile-first responsive build",
+      "Contact form or enquiry CTA wiring",
+      "On-page SEO and performance pass",
+      "Deploy and handover walkthrough",
+    ],
+  },
+  {
+    icon: "layers",
+    name: "Business Website",
+    tagline: "A complete site for your brand.",
+    price: "Custom quote",
+    billing: "Milestone-based, scoped per project",
+    highlighted: true,
+    badge: "End-to-end",
+    description:
+      "A multi-page website that gives visitors everything they need to trust your business and get in touch.",
+    features: [
+      "Multi-page structure and navigation",
+      "Reusable components and design system",
+      "Responsive layouts for every section",
+      "SEO metadata, sitemap and social cards",
+      "Clean, documented handover",
+    ],
+  },
+  {
+    icon: "code",
+    name: "Web App Front End",
+    tagline: "Interactive product UI, built properly.",
+    price: "Custom quote",
+    billing: "Scoped per feature or milestone",
+    description:
+      "A React.js or Next.js front end for your product — working from your Figma file or an idea in progress and wired to your API.",
+    features: [
+      "React.js / Next.js component architecture",
+      "State management with Redux or React state",
+      "REST API integration and error states",
+      "Accessibility and reduced-motion support",
+      "Production build, deploy and source handover",
+    ],
+  },
+];
+
+export type ProcessStep = {
+  title: string;
+  description: string;
+  deliverables: string[];
+};
+
+// Editable default workflow — adjust the steps to match how you actually work.
+export const processSteps: ProcessStep[] = [
+  {
+    title: "Discover",
+    description:
+      "We talk through your goals, audience, references and must-haves — and decide what success looks like.",
+    deliverables: ["Scope & quote", "Timeline with milestones"],
+  },
+  {
+    title: "Design",
+    description:
+      "Working from your Figma file or references, I map the pages, sections and key states before writing UI code.",
+    deliverables: ["Page structure", "Design review or Figma screens"],
+  },
+  {
+    title: "Build",
+    description:
+      "I build the front end in React.js, Next.js or clean HTML/CSS, sharing preview links as each section comes together.",
+    deliverables: ["Responsive build", "Preview link for feedback"],
+  },
+  {
+    title: "Launch",
+    description:
+      "We review on real devices, polish the details and ship to your domain with everything handed over cleanly.",
+    deliverables: ["Cross-browser QA", "Deploy & source handover"],
+  },
+];
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+// Editable FAQ copy — review these answers so they match your real policies
+// (timelines, revision rounds, payment schedule) before publishing.
+export const faqs: FaqItem[] = [
+  {
+    question: "Do you work with an existing Figma file or template?",
+    answer:
+      "Yes. Most projects start from a Figma design, a template or a reference site. I review what you have, flag anything that needs a design decision, and turn it into clean, responsive code.",
+  },
+  {
+    question: "How long will my project take?",
+    answer:
+      "It depends on the number of pages and how much is already designed. After a short discovery chat I share a timeline with clear milestones, so you know what to expect at each step.",
+  },
+  {
+    question: "Do you work with clients outside India?",
+    answer:
+      "Yes — I work remotely with clients and teams across time zones, using email, WhatsApp and scheduled calls to stay in sync.",
+  },
+  {
+    question: "What do you need from me to get started?",
+    answer:
+      "A short brief, any designs or references you have, and the content for the first pages. If something isn't ready yet, we can plan around it in the scoping conversation.",
+  },
+  {
+    question: "How do revisions work?",
+    answer:
+      "Feedback is part of the build. I share preview links early so changes stay small, and the number of revision rounds is agreed in the scope before work starts.",
+  },
+  {
+    question: "What about payments and handover?",
+    answer:
+      "Projects are split into milestone payments agreed before we start. At launch you receive the source code, the deployed build and a short walkthrough of how everything fits together.",
+  },
+  {
+    question: "I'm hiring for a full-time role. Can I see your résumé?",
+    answer:
+      "Absolutely — download the PDF résumé from this page, or email me for the full CV. I'm open to front-end roles using React.js, Next.js and Tailwind CSS.",
+  },
+];
+
 export type Testimonial = {
   quote: string;
   name: string;
@@ -189,9 +352,24 @@ export type Project = {
   sourceUrl: string;
   /** 16:10 screenshot in public/projects/ */
   image: string;
+  /** Slug of a detailed case study in src/data/case-studies.ts (/work/[slug]). */
+  caseStudy?: string;
 };
 
 export const projects: Project[] = [
+  {
+    title: "This Portfolio",
+    category: "Web App · Portfolio",
+    filters: ["Web App"],
+    description:
+      "The site you're reading — a dark, editorial portfolio built with Next.js 16, React 19 and Tailwind CSS v4, with a command palette, interactive terminal, generated social cards and a résumé PDF pipeline.",
+    tags: ["Next.js", "React 19", "Tailwind CSS v4", "TypeScript"],
+    // Live deployment comes next; the source is public on GitHub.
+    liveUrl: "#",
+    sourceUrl: "https://github.com/dalvi-ajay/portfolio-nextjs",
+    image: "/projects/portfolio.jpg",
+    caseStudy: "portfolio",
+  },
   {
     title: "Lyrikss",
     category: "Web App · Music",
@@ -202,6 +380,7 @@ export const projects: Project[] = [
     liveUrl: "https://lyriks-aj.netlify.app",
     sourceUrl: "#",
     image: "/projects/lyrikss.jpg",
+    caseStudy: "lyrikss",
   },
   {
     title: "Photography Site",
@@ -248,6 +427,7 @@ export const projects: Project[] = [
     liveUrl: "#",
     sourceUrl: "#",
     image: "/projects/boat-headphones.jpg",
+    caseStudy: "boat-headphones",
   },
   {
     title: "Snake Game",

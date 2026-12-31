@@ -1,4 +1,4 @@
-import { profile } from "@/data/portfolio";
+import { profile, whatsappUrl } from "@/data/portfolio";
 import ContactForm from "./ContactForm";
 import MagneticLink from "./MagneticLink";
 import Reveal from "./Reveal";
@@ -8,6 +8,7 @@ import {
   DownloadIcon,
   MailIcon,
   PhoneIcon,
+  WhatsAppIcon,
   socialIcons,
 } from "./icons";
 
@@ -27,16 +28,15 @@ export default function Contact() {
               </p>
 
               <h2 className="mt-5 max-w-xl text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem]">
-                Have a project in mind?{" "}
-                <span className="text-gradient-accent">
-                  Let&apos;s build it together.
-                </span>
+                Hiring, or have a project in mind?{" "}
+                <span className="text-gradient-accent">Let&apos;s talk.</span>
               </h2>
 
               <p className="mt-5 max-w-lg leading-relaxed text-muted">
-                I&apos;m currently open to freelance projects and full-time
-                opportunities. Whether it&apos;s a quick idea or a full product,
-                my inbox is always open — I usually reply within 1–2 days.
+                I&apos;m open to full-time front-end roles and freelance
+                projects. Whether you&apos;re building a team or shipping a
+                product, tell me what you&apos;re working on — I usually reply
+                within 1–2 days.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -47,6 +47,19 @@ export default function Contact() {
                   <MailIcon className="h-4 w-4" />
                   {profile.email}
                 </MagneticLink>
+
+                {whatsappUrl !== "#" ? (
+                  <MagneticLink
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-accent/40 hover:bg-card-hover"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 text-accent" />
+                    WhatsApp
+                    <ArrowUpRightIcon className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </MagneticLink>
+                ) : null}
 
                 {profile.bookingUrl !== "#" ? (
                   <MagneticLink

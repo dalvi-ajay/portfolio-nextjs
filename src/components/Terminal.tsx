@@ -10,13 +10,22 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import {
+  formatContentDate,
+  readingMinutes,
+} from "@/data/content";
+import {
   certifications,
+  faqs,
+  packages,
+  processSteps,
   profile,
   projects,
   services,
   skillGroups,
   testimonials,
+  whatsappPlainUrl,
 } from "@/data/portfolio";
+import { articles } from "@/data/writing";
 import { getTheme, toggleTheme } from "@/lib/theme";
 
 type LineType = "command" | "output" | "muted" | "error" | "success" | "accent";
@@ -36,11 +45,14 @@ const SECTIONS = [
   "home",
   "work",
   "services",
+  "packages",
+  "process",
   "about",
   "experience",
   "certifications",
   "github",
   ...(testimonials.length > 0 ? ["testimonials"] : []),
+  "writing",
   "contact",
 ];
 
@@ -50,6 +62,10 @@ const COMMAND_NAMES = [
   "skills",
   "projects",
   "services",
+  "packages",
+  "process",
+  "faq",
+  "writing",
   "certifications",
   "socials",
   "contact",
@@ -100,6 +116,9 @@ function runCommand(raw: string): CommandResult {
           { type: "muted", text: "  skills            tools & technologies" },
           { type: "muted", text: "  projects          selected work" },
           { type: "muted", text: "  services          what I can build for you" },
+          { type: "muted", text: "  packages          freelance scopes & starting points" },
+          { type: "muted", text: "  process           how I work, from brief to launch (alias: faq)" },
+          { type: "muted", text: "  writing           notes & articles" },
           { type: "muted", text: "  certifications    licenses & certifications" },
           { type: "muted", text: "  socials           social profiles & email" },
           { type: "muted", text: "  contact           how to reach me" },
@@ -150,7 +169,7 @@ function runCommand(raw: string): CommandResult {
           },
           ...projects.map((project, index) => ({
             type: "output" as const,
-            text: `${String(index + 1).padStart(2, "0")}  ${project.title} — ${project.category}\n    ${project.liveUrl !== "#" ? project.liveUrl : project.tags.join(" · ")}`,
+            text: `${String(index + 1).padStart(2, "0")}  ${project.title} — ${project.category}\n    ${project.liveUrl !== "#" ? project.liveUrl : project.tags.join(" · ")}${project.caseStudy ? `\n    Case study: /work/${project.caseStudy}` : ""}`,
           })),
         ],
       };
@@ -161,6 +180,59 @@ function runCommand(raw: string): CommandResult {
           type: "output" as const,
           text: `• ${service.title} — ${service.description}`,
         })),
+      };
+
+    case "packages":
+      return {
+        lines: [
+          {
+            type: "muted" as const,
+            text: `${packages.length} ways to work together — every quote is scoped per project.`,
+          },
+          ...packages.map((item, index) => ({
+            type: "output" as const,
+            text: `${String(index + 1).padStart(2, "0")}  ${item.name} — ${item.tagline}\n    ${item.price} · ${item.billing}\n    ${item.features.slice(0, 3).join(" · ")}`,
+          })),
+          {
+            type: "muted" as const,
+            text: 'Scroll to #packages or run "open contact" to request a quote.',
+          },
+        ],
+      };
+
+    case "process":
+    case "faq":
+      return {
+        lines: [
+          { type: "muted" as const, text: "How I work — from first message to launch:" },
+          ...processSteps.map((step, index) => ({
+            type: "output" as const,
+            text: `${index + 1}. ${step.title} — ${step.description}\n   You get: ${step.deliverables.join(" · ")}`,
+          })),
+          { type: "muted" as const, text: `${faqs.length} frequently asked questions:` },
+          ...faqs.map((faq) => ({
+            type: "output" as const,
+            text: `? ${faq.question}`,
+          })),
+          {
+            type: "muted" as const,
+            text: 'Scroll to #process for the answers, or run "contact".',
+          },
+        ],
+      };
+
+    case "writing":
+      return {
+        lines: [
+          {
+            type: "muted" as const,
+            text: `${articles.length} notes on building for the web — read them at /writing.`,
+          },
+          ...articles.map((article, index) => ({
+            type: "output" as const,
+            text: `${String(index + 1).padStart(2, "0")}  ${article.title}\n    ${formatContentDate(article.date)} · ${readingMinutes(article.sections)} min read · /writing/${article.slug}`,
+          })),
+        ],
       };
 
     case "certifications":
@@ -192,6 +264,9 @@ function runCommand(raw: string): CommandResult {
           { type: "output", text: `Email     ${profile.email}` },
           { type: "output", text: `Phone     ${profile.phoneDisplay}` },
           { type: "output", text: `Phone 2   ${profile.phoneAltDisplay}` },
+          ...(whatsappPlainUrl !== "#"
+            ? [{ type: "output" as const, text: `WhatsApp  ${whatsappPlainUrl}` }]
+            : []),
           ...(profile.bookingUrl !== "#"
             ? [{ type: "output" as const, text: `Booking   ${profile.bookingUrl}` }]
             : []),

@@ -6,6 +6,7 @@ import {
   DownloadIcon,
   HomeIcon,
   LayersIcon,
+  PenIcon,
 } from "@/components/icons";
 
 export const metadata: Metadata = {
@@ -16,11 +17,14 @@ export const metadata: Metadata = {
 const ROUTES = [
   "work/",
   "services/",
+  "packages/",
+  "process/",
   "about/",
   "experience/",
   "certifications/",
   "github/",
   ...(testimonials.length > 0 ? ["testimonials/"] : []),
+  "writing/",
   "contact/",
   "resume/",
 ];
@@ -125,6 +129,14 @@ export default function NotFound() {
           >
             <LayersIcon className="h-4 w-4 text-accent" />
             View my work
+            <ArrowRightIcon className="h-4 w-4 text-subtle transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          <Link
+            href="/writing"
+            className="group inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-line-strong hover:bg-card-hover"
+          >
+            <PenIcon className="h-4 w-4 text-accent" />
+            Read my notes
             <ArrowRightIcon className="h-4 w-4 text-subtle transition-transform group-hover:translate-x-0.5" />
           </Link>
           {profile.resumeUrl !== "#" ? (

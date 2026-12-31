@@ -83,7 +83,7 @@ export default function Hero() {
                 href="#contact"
                 className="group inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-line-strong hover:bg-card-hover"
               >
-                Get in touch
+                Start a project
                 <ArrowUpRightIcon className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </MagneticLink>
               {profile.resumeUrl !== "#" ? (

@@ -10,6 +10,7 @@ const links = [
   { href: "#services", label: "Services" },
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
+  { href: "#writing", label: "Writing" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -21,11 +22,14 @@ const SECTION_IDS = [
   "home",
   "work",
   "services",
+  "packages",
+  "process",
   "about",
   "experience",
   "certifications",
   "github",
   "testimonials",
+  "writing",
   "contact",
 ];
 
@@ -113,7 +117,7 @@ export default function Nav() {
             <span className="grid h-7 w-7 place-items-center rounded-lg bg-accent text-[11px] font-bold text-accent-contrast">
               {profile.initials}
             </span>
-            <span className="hidden sm:inline">{profile.name}</span>
+            <span className="hidden lg:inline">{profile.name}</span>
           </a>
 
           <ul
@@ -140,7 +144,7 @@ export default function Nav() {
                     }}
                     href={link.href}
                     aria-current={isActive ? "location" : undefined}
-                    className={`relative z-10 block rounded-full px-3 py-1.5 transition-colors ${
+                    className={`relative z-10 block rounded-full px-2.5 py-1.5 transition-colors lg:px-3 ${
                       isActive
                         ? "text-foreground"
                         : "text-muted hover:text-foreground"

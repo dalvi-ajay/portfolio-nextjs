@@ -218,7 +218,7 @@ export default function ContactForm() {
           id="contact-message"
           name="message"
           rows={5}
-          placeholder="Tell me about your project, timeline, and what you're hoping to build…"
+          placeholder="Tell me about your project or the role you're hiring for — timeline, goals and anything you've already prepared…"
           onChange={() => clearError("message")}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "contact-message-error" : undefined}

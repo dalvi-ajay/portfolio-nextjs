@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { projects } from "@/data/portfolio";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import TiltCard from "./TiltCard";
-import { ArrowUpRightIcon } from "./icons";
+import { ArrowRightIcon, ArrowUpRightIcon } from "./icons";
 
 const FILTERS = ["All", "Web App", "Template", "E-commerce", "Game"];
 
@@ -44,7 +45,7 @@ export default function Projects() {
           <SectionHeading
             eyebrow="Selected work"
             title="Projects I've built"
-            description="A selection of live projects — from React.js web apps and an e-commerce storefront to responsive templates and a browser game."
+            description="A selection of things I've designed and built — from React.js web apps and an e-commerce storefront to responsive templates, a browser game and this site itself. Open a case study for the story behind the build."
           />
         </Reveal>
 
@@ -134,8 +135,19 @@ export default function Projects() {
                       ))}
                     </div>
 
-                    {project.liveUrl !== "#" || project.sourceUrl !== "#" ? (
-                      <div className="mt-7 flex items-center gap-5 border-t border-line-soft pt-5 text-sm font-medium">
+                    {project.caseStudy ||
+                    project.liveUrl !== "#" ||
+                    project.sourceUrl !== "#" ? (
+                      <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line-soft pt-5 text-sm font-medium">
+                        {project.caseStudy ? (
+                          <Link
+                            href={`/work/${project.caseStudy}`}
+                            className="group inline-flex items-center gap-1.5 text-accent transition-colors hover:text-foreground"
+                          >
+                            Read case study
+                            <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                          </Link>
+                        ) : null}
                         {project.liveUrl !== "#" ? (
                           <a
                             href={project.liveUrl}

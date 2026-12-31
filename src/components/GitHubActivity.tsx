@@ -17,7 +17,7 @@ export default async function GitHubActivity() {
             <SectionHeading
               eyebrow="Open source"
               title="Building in public."
-              description="A live look at my GitHub activity — repositories, followers, and the contribution calendar, pulled straight from the GitHub API."
+              description="A live look at my GitHub activity — recent repositories, contributions, followers and the contribution calendar, pulled straight from the GitHub API."
             />
             <p className="hidden shrink-0 items-center gap-2 font-mono text-xs text-subtle md:flex">
               <span className="animate-pulse-dot h-1.5 w-1.5 rounded-full bg-accent" />
